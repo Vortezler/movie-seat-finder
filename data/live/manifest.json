@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:04:09.378Z",
+  "generatedAt": "2026-12-17T04:37:19.700Z",
   "source": "live",
   "movies": [
     {
@@ -91,9 +91,95 @@
       "releaseDate": "2026-12-25",
       "runtimeMin": 125,
       "rating": "PG-13"
+    },
+    {
+      "id": "m_the-holiday-re-release_20261211",
+      "title": "The Holiday Re-Release",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 136,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_george-michael-the-faith-tour_20261211",
+      "title": "George Michael: The Faith Tour",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 113,
+      "rating": "NR"
+    },
+    {
+      "id": "m_mr-bhaarath-tamil-with-english-subtitles_20261211",
+      "title": "Mr. Bhaarath (Tamil with English Subtitles)",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 135,
+      "rating": "NR"
+    },
+    {
+      "id": "m_american-aavi-tamil-with-english-subtitles_20261211",
+      "title": "American Aavi (Tamil with English Subtitles)",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 154,
+      "rating": "NR"
+    },
+    {
+      "id": "m_en-espanol-avengers-doomsday_20261218",
+      "title": "[En Espanol] Avengers: Doomsday",
+      "releaseDate": "2026-12-18",
+      "runtimeMin": 150,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_sindure-jatra-nepalese-with-english-subtitles_20261211",
+      "title": "Sindure Jatra (Nepalese with English Subtitles)",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 140,
+      "rating": "NR"
     }
   ],
   "theatres": [
+    {
+      "id": "cinemark_cinemark_summerville",
+      "chain": "Cinemark",
+      "name": "Cinemark Summerville",
+      "address": "4488 Ladson Rd, Summerville, SC 29485",
+      "lat": 32.955046,
+      "lng": -80.160836,
+      "file": "theatres/cinemark_cinemark_summerville.json",
+      "fetchedAt": "2026-12-17T04:07:32.777Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_tinseltown_salisbury",
+      "chain": "Cinemark",
+      "name": "Cinemark Tinseltown Salisbury",
+      "address": "305 Faith Rd, Salisbury, NC 28146",
+      "lat": 35.652238,
+      "lng": -80.458081,
+      "file": "theatres/cinemark_cinemark_tinseltown_salisbury.json",
+      "fetchedAt": "2026-12-17T04:09:11.720Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_tinseltown_oak_ridge",
+      "chain": "Cinemark",
+      "name": "Cinemark Tinseltown Oak Ridge",
+      "address": "755 Main St W, Oak Ridge, TN 37830",
+      "lat": 36.012108,
+      "lng": -84.255578,
+      "file": "theatres/cinemark_cinemark_tinseltown_oak_ridge.json",
+      "fetchedAt": "2026-12-17T04:10:52.244Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_tinseltown_jacksonville_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Tinseltown Jacksonville and XD",
+      "address": "4535 Southside Blvd, Jacksonville, FL 32216",
+      "lat": 30.267735,
+      "lng": -81.558812,
+      "file": "theatres/cinemark_cinemark_tinseltown_jacksonville_and_xd.json",
+      "fetchedAt": "2026-12-17T04:12:31.075Z",
+      "ok": true
+    },
     {
       "id": "cinemark_tinseltown_fayetteville_17",
       "chain": "Cinemark",
@@ -102,7 +188,161 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-17T04:04:09.335Z",
+      "fetchedAt": "2026-12-17T04:14:10.576Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_orlando_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Orlando and XD",
+      "address": "5150 International Dr, Orlando, FL 32819",
+      "lat": 28.47033,
+      "lng": -81.450505,
+      "file": "theatres/cinemark_cinemark_orlando_and_xd.json",
+      "fetchedAt": "2026-12-17T04:15:50.159Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_asheboro",
+      "chain": "Cinemark",
+      "name": "Cinemark Asheboro",
+      "address": "400 Randolph Mall, Asheboro, NC 27203",
+      "lat": 35.70095,
+      "lng": -79.788436,
+      "file": "theatres/cinemark_cinemark_asheboro.json",
+      "fetchedAt": "2026-12-17T04:17:29.229Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_myrtle_beach",
+      "chain": "Cinemark",
+      "name": "Cinemark Myrtle Beach",
+      "address": "2100 Coastal Grand Circle, Myrtle Beach, SC 29577",
+      "lat": 33.700962,
+      "lng": -78.927418,
+      "file": "theatres/cinemark_cinemark_myrtle_beach.json",
+      "fetchedAt": "2026-12-17T04:19:08.881Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bistro_boca_raton_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Bistro Boca Raton and XD",
+      "address": "3200 Airport Rd, Boca Raton, FL 33431",
+      "lat": 26.376463,
+      "lng": -80.113217,
+      "file": "theatres/cinemark_cinemark_bistro_boca_raton_and_xd.json",
+      "fetchedAt": "2026-12-17T04:20:46.650Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_boynton_beach_14_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Boynton Beach 14 and XD",
+      "address": "1151 N Congress Ave, Boynton Beach, FL 33426",
+      "lat": 26.537513,
+      "lng": -80.090815,
+      "file": "theatres/cinemark_cinemark_boynton_beach_14_and_xd.json",
+      "fetchedAt": "2026-12-17T04:22:25.502Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_paradise_24_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Paradise 24 and XD",
+      "address": "15601 Sheridan St, Davie, FL 33331",
+      "lat": 26.032251,
+      "lng": -80.356064,
+      "file": "theatres/cinemark_cinemark_paradise_24_and_xd.json",
+      "fetchedAt": "2026-12-17T04:24:05.652Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bluffton",
+      "chain": "Cinemark",
+      "name": "Cinemark Bluffton",
+      "address": "106 Buckwalter Pkwy, Bluffton, SC 29910",
+      "lat": 32.283496,
+      "lng": -80.911034,
+      "file": "theatres/cinemark_cinemark_bluffton.json",
+      "fetchedAt": "2026-12-17T04:25:44.941Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_lakeland_square_mall_xd_and_screenx",
+      "chain": "Cinemark",
+      "name": "Cinemark Lakeland Square Mall XD and SCREENX",
+      "address": "3800 US Highway 98 N, Lakeland, FL 33809",
+      "lat": 28.091024,
+      "lng": -81.978279,
+      "file": "theatres/cinemark_cinemark_lakeland_square_mall_xd_and_screenx.json",
+      "fetchedAt": "2026-12-17T04:27:23.902Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bridge_street_and_xd",
+      "chain": "Cinemark",
+      "name": "Cinemark Bridge Street and XD",
+      "address": "370 The Bridge St, Huntsville, AL 35806",
+      "lat": 34.719585,
+      "lng": -86.673594,
+      "file": "theatres/cinemark_cinemark_bridge_street_and_xd.json",
+      "fetchedAt": "2026-12-17T04:29:03.935Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bistro_at_the_carolina_asheville",
+      "chain": "Cinemark",
+      "name": "Cinemark Bistro at The Carolina Asheville",
+      "address": "1640 Hendersonville Rd, Asheville, NC 28803",
+      "lat": 35.511577,
+      "lng": -82.52483,
+      "file": "theatres/cinemark_cinemark_bistro_at_the_carolina_asheville.json",
+      "fetchedAt": "2026-12-17T04:30:45.068Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bistro_charlotte",
+      "chain": "Cinemark",
+      "name": "Cinemark Bistro Charlotte",
+      "address": "9630 Monroe Rd, Charlotte, NC 28270",
+      "lat": 35.1402487,
+      "lng": -80.7435555,
+      "file": "theatres/cinemark_cinemark_bistro_charlotte.json",
+      "fetchedAt": "2026-12-17T04:32:24.126Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_bistro_raleigh",
+      "chain": "Cinemark",
+      "name": "Cinemark Bistro Raleigh",
+      "address": "4840 Grove Barton Rd, Raleigh, NC 27613",
+      "lat": 35.8721214,
+      "lng": -78.7184804,
+      "file": "theatres/cinemark_cinemark_bistro_raleigh.json",
+      "fetchedAt": "2026-12-17T04:34:03.697Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_universal_cinemark_at_citywalk_and_xd",
+      "chain": "Cinemark",
+      "name": "Universal Cinemark at CityWalk and XD",
+      "address": "6000 Universal Blvd , Orlando, FL 32819",
+      "lat": 28.4735695,
+      "lng": -81.4698973,
+      "file": "theatres/cinemark_universal_cinemark_at_citywalk_and_xd.json",
+      "fetchedAt": "2026-12-17T04:35:40.810Z",
+      "ok": true
+    },
+    {
+      "id": "cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx",
+      "chain": "Cinemark",
+      "name": "Cinemark Jacksonville Atlantic North XD and SCREENX",
+      "address": "11567 Atlantic Blvd, Jacksonville, FL 32225",
+      "lat": 30.324297566334394,
+      "lng": -81.49670343084176,
+      "file": "theatres/cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx.json",
+      "fetchedAt": "2026-12-17T04:37:19.647Z",
       "ok": true
     },
     {
@@ -1150,5 +1390,9 @@
       "linkOnly": true,
       "ok": false
     }
-  ]
+  ],
+  "notes": {
+    "AMC": "AMC blocks automated access, so its theatres are listed as link-only.",
+    "Regal": "Regal blocks automated access, so its theatres are listed as link-only."
+  }
 }

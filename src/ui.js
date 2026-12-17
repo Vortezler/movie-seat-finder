@@ -3,6 +3,7 @@ import {
   formatClock, formatDate, parseLocal, dayNumber, WEEKDAYS, toIcsLocal, epochOf,
 } from './core/time.js';
 import { createHeart, createMenu, registerMagnetic } from './motion.js';
+import { odometer } from './fx.js';
 
 /* ---------- icons (Material Symbols outlines, 24px grid) ---------- */
 
@@ -22,6 +23,8 @@ const ICONS = {
   light: 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z',
   info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
   warning: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
+  grip: 'M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+  delete: 'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
   seat: 'M4 18v3h3v-3h10v3h3v-6H4zm15-8h3v3h-3zM2 10h3v3H2zm15 3H7V5c0-1.1.9-2 2-2h6c1.1 0 2 .9 2 2v8z',
 };
 
@@ -117,7 +120,7 @@ export function renderTheatreSelect(select, theatres, selectedId) {
     byChain.get(t.chain).push(t);
   }
   select.replaceChildren(...[...byChain].map(([chain, list]) =>
-    h('optgroup', { label: chain }, ...list.map((t) => h('option', { value: t.id }, t.name)))));
+    h('optgroup', { label: chain }, ...list.map((t) => h('option', { value: t.id }, t.linkOnly ? `${t.name} (link only)` : t.name)))));
   if (selectedId && theatres.some((t) => t.id === selectedId)) select.value = selectedId;
 }
 
@@ -187,6 +190,13 @@ export function downloadIcs(item) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** A value that rolls like an odometer when it changes (see fx.js). */
+function rolling(text, key, tag = 'strong') {
+  const node = document.createElement(tag);
+  odometer(node, text, key);
+  return node;
+}
+
 /**
  * @param item  ranked item { showtime, movie, theatre, distance, eval }
  * @param ctx   { rank, todayStr, showDistance, isSaved, onSave(item, on), onCopy(url), onShare(item), onHide(theatre), onCalendar(item) }
@@ -235,10 +245,10 @@ export function buildCard(item, ctx) {
     h('dl', { class: 'metrics' },
       h('div', { class: 'metric metric--crowd' },
         h('dt', {}, verified || counted ? 'Seats taken' : 'Predicted crowd'),
-        h('dd', {}, h('strong', {}, `${Math.round(ev.occ * 100)}%`), seatStrip(ev.occ))),
+        h('dd', {}, rolling(`${Math.round(ev.occ * 100)}%`, `${showtime.id}:occ`), seatStrip(ev.occ))),
       h('div', { class: 'metric' },
         h('dt', {}, `Chance ${ctx.partySize} sit together`),
-        h('dd', {}, h('strong', {}, verified ? (ev.pFit ? 'Open' : 'None') : pctText(ev.pFit)))),
+        h('dd', {}, verified ? h('strong', {}, ev.pFit ? 'Open' : 'None') : rolling(pctText(ev.pFit), `${showtime.id}:fit:${ctx.partySize}`))),
       h('div', { class: 'metric' },
         h('dt', {}, 'Seat quality'),
         h('dd', {}, h('strong', {}, ev.qualityLabel)))),
@@ -250,7 +260,7 @@ export function buildCard(item, ctx) {
           title: counted ? 'Real seat count from the theatre; where the open seats are is estimated' : null,
           html: `${verified ? icon('check', 16) : ''}${verified ? 'Verified' : counted ? 'Live count' : 'Estimate'}`,
         }),
-        h('span', { class: 'score', title: 'Rank score: higher is better' }, `Score ${Math.round(ev.score)}`)),
+        h('span', { class: 'score', title: 'Rank score: higher is better' }, 'Score ', rolling(String(Math.round(ev.score)), `${showtime.id}:score`, 'span'))),
       link),
     h('details', { class: 'why' }, h('summary', {}, 'Why this rank'), h('p', {}, ev.why)));
   return card;
@@ -268,12 +278,23 @@ export function buildSavedRow(snap, ctx) {
   const link = past ? null : h('a', {
     class: 'btn btn--tonal', href: snap.bookingUrl, target: '_blank', rel: 'noopener noreferrer',
   }, h('span', { class: 'btn__label', html: `Seat map ${icon('open', 18)}` }));
+  const grip = h('button', {
+    type: 'button', class: 'saved__grip icon-btn', 'aria-label': `Reorder ${snap.title} at ${formatClock(snap.startsAt)}. Press up or down arrow to move.`,
+    html: icon('grip'),
+  });
+  // Swipe left on the face to reveal this tray; swiping all the way removes the row.
+  const tray = h('div', { class: 'saved__tray' },
+    past ? null : h('a', { class: 'saved__act', href: snap.bookingUrl, target: '_blank', rel: 'noopener noreferrer', html: `${icon('open', 20)}<span>Seat map</span>` }),
+    h('button', { type: 'button', class: 'saved__act saved__act--danger', onclick: () => ctx.onRemoveRow(snap.id), html: `${icon('delete', 20)}<span>Remove</span>` }));
   return h('article', { class: `saved${past ? ' is-past' : ''}`, dataset: { id: snap.id } },
-    h('div', { class: 'saved__main' },
-      h('span', { class: 'saved__title' }, snap.title),
-      h('span', { class: 'saved__when' }, `${dayLabel(local.date, ctx.todayStr)} · ${formatClock(snap.startsAt)} · ${snap.format}`),
-      h('span', { class: 'saved__where' }, snap.theatreName, past ? ' · Already started' : '')),
-    h('div', { class: 'saved__tools' }, link, heart));
+    tray,
+    h('div', { class: 'saved__face' },
+      grip,
+      h('div', { class: 'saved__main' },
+        h('span', { class: 'saved__title' }, snap.title),
+        h('span', { class: 'saved__when' }, `${dayLabel(local.date, ctx.todayStr)} · ${formatClock(snap.startsAt)} · ${snap.format}`),
+        h('span', { class: 'saved__where' }, snap.theatreName, past ? ' · Already started' : '')),
+      h('div', { class: 'saved__tools' }, link, heart)));
 }
 
 /* ---------- states ---------- */
@@ -290,7 +311,23 @@ export function statusBlock({ iconName = 'info', title, body, action }) {
     h('span', { class: 'status__icon', html: icon(iconName, 28) }),
     h('h3', { class: 'status__title' }, title),
     body ? h('p', { class: 'status__body' }, body) : null,
-    action ? h('button', { type: 'button', class: 'btn btn--tonal', onclick: action.onClick }, h('span', { class: 'btn__label' }, action.label)) : null);
+    action?.href
+      ? h('a', { class: 'btn btn--tonal', href: action.href, target: '_blank', rel: 'noopener noreferrer' }, h('span', { class: 'btn__label' }, action.label))
+      : action ? h('button', { type: 'button', class: 'btn btn--tonal', onclick: action.onClick }, h('span', { class: 'btn__label' }, action.label)) : null);
+}
+
+/** Theatres we list but cannot rank, because their chain does not allow automated access. */
+export function uncheckedPanel(items, { showDistance, limit = 8 } = {}) {
+  const sorted = [...items].sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+  const chains = [...new Set(sorted.map((c) => c.theatre.chain))];
+  const shown = sorted.slice(0, limit);
+  return h('div', { class: 'list__note unchecked' },
+    h('h3', {}, 'Not covered'),
+    h('p', {}, `${chains.join(' and ')} ${chains.length === 1 ? 'does' : 'do'}n’t allow automated access, so these theatres can’t be ranked. Check their own sites.`),
+    h('ul', { class: 'unchecked__list' }, ...shown.map((c) => h('li', {},
+      h('a', { href: c.theatre.url, target: '_blank', rel: 'noopener noreferrer' }, c.theatre.name),
+      showDistance && c.distance != null ? h('span', { class: 'unchecked__dist' }, `${c.distance < 10 ? c.distance.toFixed(1) : Math.round(c.distance)} mi`) : null))),
+    sorted.length > shown.length ? h('p', { class: 'unchecked__more' }, `and ${sorted.length - shown.length} more`) : null);
 }
 
 export const weekdayName = (dow) => WEEKDAYS[dow];

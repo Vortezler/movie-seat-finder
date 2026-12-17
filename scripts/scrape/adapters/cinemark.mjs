@@ -19,7 +19,8 @@ import { mapFormat, utcToLocalIso, todayIn, BlockedError } from '../normalize.mj
 export const chain = 'Cinemark';
 export const origin = 'https://www.cinemark.com';
 export const minDelayMs = 10500;
-export const timezone = 'America/New_York';
+export const timezone = 'America/New_York'; // fallback; each seeded theatre carries its own timeZone
+const defaultTimezone = timezone;
 
 async function getJson(page, path, ctx) {
   if (!ctx.allowed(`${origin}${path}`)) throw new Error(`robots.txt disallows ${path}`);
@@ -34,6 +35,7 @@ async function getJson(page, path, ctx) {
 }
 
 export async function scrapeTheatre(page, theatre, { days, ctx }) {
+  const timezone = theatre.timeZone ?? defaultTimezone;
   await guardedGoto(page, theatre.url, ctx, { settleMs: 4000 });
   const tz = encodeURIComponent(timezone);
   const available = await getJson(page, `/papi/theaters/${theatre.cinemarkId}/showtime-dates?timeZone=${tz}`, ctx);

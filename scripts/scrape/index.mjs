@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { validateManifest, validateTheatreFile } from '../../src/core/schema.js';
 import { dayNumber, addDays } from '../../src/core/time.js';
-import { makeChainContext } from './browse.mjs';
+import { makeChainContext, readRobots } from './browse.mjs';
 import {
-  BlockedError, canonicalMovieId, filterValidShowtimes, looksBlocked, parseRobots, sleep, todayIn,
+  BlockedError, canonicalMovieId, filterValidShowtimes, sleep, todayIn,
 } from './normalize.mjs';
 import * as amc from './adapters/amc.mjs';
 import * as cinemark from './adapters/cinemark.mjs';
@@ -34,20 +34,6 @@ function withTimeout(promise, ms, label) {
   ]).finally(() => clearTimeout(timer));
 }
 
-async function readRobots(page, origin) {
-  try {
-    await page.goto(`${origin}/robots.txt`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    const text = await page.evaluate(() => document.body?.innerText ?? '');
-    if (looksBlocked(text, page.url())) throw new BlockedError(`robots.txt request hit a bot wall at ${page.url()}`);
-    if (!/user-agent/i.test(text)) { log(`  robots.txt unreadable for ${origin}; continuing with polite defaults`); return null; }
-    return parseRobots(text);
-  } catch (err) {
-    if (err instanceof BlockedError) throw err;
-    log(`  robots.txt fetch failed for ${origin} (${err.message.split('\n')[0]}); continuing with polite defaults`);
-    return null;
-  }
-}
-
 async function main() {
   await fs.mkdir(path.join(DATA, 'theatres'), { recursive: true });
   const seed = await readJson(path.join(__dirnameOf(import.meta.url), 'theatres.json'), []);
@@ -64,6 +50,38 @@ async function main() {
   const notes = {};
   let successes = 0;
 
+  // Merge: every seeded theatre with a file on disk (fresh or previous) goes in the manifest; theatres whose chain
+  // blocks automated access are listed as link-only so the app can point people at the chain's own page.
+  // Written after every successful theatre too, so a run cut short by the CI time limit still publishes progress.
+  async function writeManifest() {
+    const theatres = [];
+    for (const t of seed) {
+      const base = { id: t.id, chain: t.chain, name: t.name, address: t.address, lat: t.lat, lng: t.lng };
+      if (t.disabled) { theatres.push({ ...base, url: t.url, linkOnly: true, ok: false }); continue; }
+      const file = await readJson(path.join(DATA, 'theatres', `${t.id}.json`), null);
+      if (!file) continue;
+      const s = status.get(t.id);
+      theatres.push({ ...base, file: `theatres/${t.id}.json`, fetchedAt: file.fetchedAt, ok: s ? s.ok : false });
+    }
+    const movieMap = new Map();
+    for (const m of [...(previous.movies ?? []), ...catalog.values()]) {
+      if (inWindow(m.releaseDate)) movieMap.set(m.id, { ...movieMap.get(m.id), ...m });
+    }
+    const manifest = {
+      generatedAt: new Date().toISOString(),
+      source: 'live',
+      movies: [...movieMap.values()].map((m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined))),
+      theatres,
+      ...(Object.keys(notes).length ? { notes } : {}),
+    };
+    const check = validateManifest(manifest);
+    if (!check.ok) throw new Error(`manifest invalid: ${check.errors.slice(0, 3).join('; ')}`);
+    if (successes > 0 || !previous.theatres?.length) {
+      await fs.writeFile(path.join(DATA, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+    }
+    return manifest;
+  }
+
   const browser = await chromium.launch({ headless: process.env.HEADED !== '1' });
   const context = await browser.newContext({
     userAgent: USER_AGENT, locale: 'en-US', timezoneId: 'America/New_York', viewport: { width: 1366, height: 900 },
@@ -75,12 +93,14 @@ async function main() {
       const adapter = ADAPTERS[chain];
       const theatres = wanted.filter((t) => t.chain === chain && !t.disabled);
       if (!adapter) { log(`${chain}: no adapter, skipped`); continue; }
+      const blockedHere = wanted.find((t) => t.chain === chain && t.disabled);
+      if (blockedHere && theatres.length === 0) { notes[chain] = `${chain} blocks automated access, so its theatres are listed as link-only.`; log(`${chain}: ${notes[chain]}`); continue; }
       if (adapter.blocked) { log(`${chain}: ${adapter.blocked}`); notes[chain] = adapter.blocked; continue; }
       if (theatres.length === 0) continue;
 
       log(`${chain}: ${theatres.length} theatre(s)`);
       let robots = null;
-      try { robots = await readRobots(page, adapter.origin); } catch (err) { notes[chain] = err.message; log(`${chain}: ${err.message}`); continue; }
+      try { robots = await readRobots(page, adapter.origin, log); } catch (err) { notes[chain] = err.message; log(`${chain}: ${err.message}`); continue; }
       const ctx = makeChainContext({ chain, minDelayMs: adapter.minDelayMs, robots, days: DAYS });
       const budget = DAYS * (ctx.delayMs + 9000) + 30000;
 
@@ -111,6 +131,7 @@ async function main() {
             await fs.writeFile(path.join(DATA, 'theatres', `${theatre.id}.json`), `${JSON.stringify(file)}\n`);
             status.set(theatre.id, { ok: true, fetchedAt: file.fetchedAt });
             successes++;
+            await writeManifest();
             log(`  ${theatre.id}: ${showtimes.length} showtimes`);
             lastError = null;
             break;
@@ -135,34 +156,8 @@ async function main() {
     await browser.close();
   }
 
-  // Merge: every seeded theatre that has a file on disk (fresh or previous) goes in the manifest.
-  const theatres = [];
-  for (const t of seed) {
-    const file = await readJson(path.join(DATA, 'theatres', `${t.id}.json`), null);
-    if (!file) continue;
-    const s = status.get(t.id);
-    theatres.push({
-      id: t.id, chain: t.chain, name: t.name, address: t.address, lat: t.lat, lng: t.lng,
-      file: `theatres/${t.id}.json`, fetchedAt: file.fetchedAt, ok: s ? s.ok : false,
-    });
-  }
-  const movieMap = new Map();
-  for (const m of [...(previous.movies ?? []), ...catalog.values()]) {
-    if (inWindow(m.releaseDate)) movieMap.set(m.id, { ...movieMap.get(m.id), ...m });
-  }
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    source: 'live',
-    movies: [...movieMap.values()].map((m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined))),
-    theatres,
-    ...(Object.keys(notes).length ? { notes } : {}),
-  };
-  const check = validateManifest(manifest);
-  if (!check.ok) throw new Error(`manifest invalid: ${check.errors.slice(0, 3).join('; ')}`);
-  if (successes > 0 || !previous.theatres?.length) {
-    await fs.writeFile(path.join(DATA, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-  }
-  log(`done: ${successes} theatre(s) refreshed, ${theatres.length} in manifest, ${manifest.movies.length} movie(s)`);
+  const manifest = await writeManifest();
+  log(`done: ${successes} theatre(s) refreshed, ${manifest.theatres.length} in manifest, ${manifest.movies.length} movie(s)`);
   process.exit(successes > 0 ? 0 : 1);
 }
 

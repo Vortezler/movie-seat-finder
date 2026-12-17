@@ -76,7 +76,10 @@ export function validateManifest(m) {
     if (!isStr(t.name)) errors.push(`theatres[${i}].name missing`);
     if (!isStr(t.chain)) errors.push(`theatres[${i}].chain missing`);
     if (!isNum(t.lat) || !isNum(t.lng)) errors.push(`theatres[${i}] needs numeric lat/lng`);
-    if (!isStr(t.file)) errors.push(`theatres[${i}].file missing`);
+    if (t.linkOnly === true) {
+      // Listed for completeness but never fetched: the chain does not allow automated access.
+      if (!isHttpsUrl(t.url)) errors.push(`theatres[${i}].url must be an https URL for a link-only theatre`);
+    } else if (!isStr(t.file)) errors.push(`theatres[${i}].file missing`);
   });
   return { ok: errors.length === 0, errors };
 }

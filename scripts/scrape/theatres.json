@@ -1,47 +1,1161 @@
 [
   {
-    "id": "amc_phipps_plaza_14", "chain": "AMC", "name": "AMC Phipps Plaza 14",
-    "address": "3500 Peachtree Road NE, Atlanta, GA 30326", "lat": 33.8527, "lng": -84.3621,
-    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-phipps-plaza-14"
+    "id": "cinemark_cinemark_summerville",
+    "chain": "Cinemark",
+    "name": "Cinemark Summerville",
+    "address": "4488 Ladson Rd, Summerville, SC 29485",
+    "lat": 32.955046,
+    "lng": -80.160836,
+    "cinemarkId": 127,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/sc-summerville/cinemark-summerville"
   },
   {
-    "id": "amc_madison_yards_8", "chain": "AMC", "name": "AMC Madison Yards 8",
-    "address": "975 Memorial Drive, Atlanta, GA 30316", "lat": 33.7465, "lng": -84.355,
-    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-madison-yards-8"
+    "id": "cinemark_cinemark_tinseltown_salisbury",
+    "chain": "Cinemark",
+    "name": "Cinemark Tinseltown Salisbury",
+    "address": "305 Faith Rd, Salisbury, NC 28146",
+    "lat": 35.652238,
+    "lng": -80.458081,
+    "cinemarkId": 243,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/nc-salisbury/cinemark-tinseltown-salisbury"
   },
   {
-    "id": "amc_sugarloaf_mills_18", "chain": "AMC", "name": "AMC Sugarloaf Mills 18",
-    "address": "5900 Sugarloaf Parkway, Suite 415, Lawrenceville, GA 30043", "lat": 33.9808, "lng": -84.0806,
-    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-sugarloaf-mills-18"
+    "id": "cinemark_cinemark_tinseltown_oak_ridge",
+    "chain": "Cinemark",
+    "name": "Cinemark Tinseltown Oak Ridge",
+    "address": "755 Main St W, Oak Ridge, TN 37830",
+    "lat": 36.012108,
+    "lng": -84.255578,
+    "cinemarkId": 246,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/tn-oak-ridge/cinemark-tinseltown-oak-ridge"
   },
   {
-    "id": "amc_parkway_pointe_15", "chain": "AMC", "name": "AMC Parkway Pointe 15",
-    "address": "3101 Cobb Parkway, Suite 201, Atlanta, GA 30339", "lat": 33.8775, "lng": -84.4558,
-    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-parkway-pointe-15"
+    "id": "cinemark_cinemark_tinseltown_jacksonville_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Tinseltown Jacksonville and XD",
+    "address": "4535 Southside Blvd, Jacksonville, FL 32216",
+    "lat": 30.267735,
+    "lng": -81.558812,
+    "cinemarkId": 260,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-jacksonville/cinemark-tinseltown-jacksonville-and-xd"
   },
   {
-    "id": "cinemark_tinseltown_fayetteville_17", "chain": "Cinemark", "name": "Cinemark Tinseltown Fayetteville 17 and XD",
-    "address": "134 Pavilion Parkway, Fayetteville, GA 30214", "lat": 33.480056, "lng": -84.440831, "cinemarkId": 263,
+    "id": "cinemark_tinseltown_fayetteville_17",
+    "chain": "Cinemark",
+    "name": "Cinemark Tinseltown Fayetteville 17 and XD",
+    "address": "134 Pavilion Parkway, Fayetteville, GA 30214",
+    "lat": 33.480056,
+    "lng": -84.440831,
+    "cinemarkId": 263,
+    "timeZone": "America/New_York",
     "url": "https://www.cinemark.com/theatres/ga-fayetteville/cinemark-tinseltown-fayetteville-17-and-xd"
   },
   {
-    "id": "regal_atlantic_station_1346", "chain": "Regal", "name": "Regal Atlantic Station",
-    "address": "261 19th Street NW, Suite 1250, Atlanta, GA 30363", "lat": 33.7938, "lng": -84.396, "disabled": "blocked",
+    "id": "cinemark_cinemark_orlando_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Orlando and XD",
+    "address": "5150 International Dr, Orlando, FL 32819",
+    "lat": 28.47033,
+    "lng": -81.450505,
+    "cinemarkId": 284,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-orlando/cinemark-orlando-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_asheboro",
+    "chain": "Cinemark",
+    "name": "Cinemark Asheboro",
+    "address": "400 Randolph Mall, Asheboro, NC 27203",
+    "lat": 35.70095,
+    "lng": -79.788436,
+    "cinemarkId": 338,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/nc-asheboro/cinemark-asheboro"
+  },
+  {
+    "id": "cinemark_cinemark_myrtle_beach",
+    "chain": "Cinemark",
+    "name": "Cinemark Myrtle Beach",
+    "address": "2100 Coastal Grand Circle, Myrtle Beach, SC 29577",
+    "lat": 33.700962,
+    "lng": -78.927418,
+    "cinemarkId": 345,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/sc-myrtle-beach/cinemark-myrtle-beach"
+  },
+  {
+    "id": "cinemark_cinemark_bistro_boca_raton_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Bistro Boca Raton and XD",
+    "address": "3200 Airport Rd, Boca Raton, FL 33431",
+    "lat": 26.376463,
+    "lng": -80.113217,
+    "cinemarkId": 1048,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-boca-raton/cinemark-bistro-boca-raton-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_boynton_beach_14_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Boynton Beach 14 and XD",
+    "address": "1151 N Congress Ave, Boynton Beach, FL 33426",
+    "lat": 26.537513,
+    "lng": -80.090815,
+    "cinemarkId": 1049,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-boynton-beach/cinemark-boynton-beach-14-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_paradise_24_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Paradise 24 and XD",
+    "address": "15601 Sheridan St, Davie, FL 33331",
+    "lat": 26.032251,
+    "lng": -80.356064,
+    "cinemarkId": 1050,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-davie/cinemark-paradise-24-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_bluffton",
+    "chain": "Cinemark",
+    "name": "Cinemark Bluffton",
+    "address": "106 Buckwalter Pkwy, Bluffton, SC 29910",
+    "lat": 32.283496,
+    "lng": -80.911034,
+    "cinemarkId": 1062,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/sc-bluffton/cinemark-bluffton"
+  },
+  {
+    "id": "cinemark_cinemark_lakeland_square_mall_xd_and_screenx",
+    "chain": "Cinemark",
+    "name": "Cinemark Lakeland Square Mall XD and SCREENX",
+    "address": "3800 US Highway 98 N, Lakeland, FL 33809",
+    "lat": 28.091024,
+    "lng": -81.978279,
+    "cinemarkId": 1078,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-lakeland/cinemark-lakeland-square-mall-xd-and-screenx"
+  },
+  {
+    "id": "cinemark_cinemark_bridge_street_and_xd",
+    "chain": "Cinemark",
+    "name": "Cinemark Bridge Street and XD",
+    "address": "370 The Bridge St, Huntsville, AL 35806",
+    "lat": 34.719585,
+    "lng": -86.673594,
+    "cinemarkId": 1131,
+    "timeZone": "America/Chicago",
+    "url": "https://www.cinemark.com/theatres/al-huntsville/cinemark-bridge-street-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_bistro_at_the_carolina_asheville",
+    "chain": "Cinemark",
+    "name": "Cinemark Bistro at The Carolina Asheville",
+    "address": "1640 Hendersonville Rd, Asheville, NC 28803",
+    "lat": 35.511577,
+    "lng": -82.52483,
+    "cinemarkId": 1142,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/nc-asheville/cinemark-bistro-at-the-carolina-asheville"
+  },
+  {
+    "id": "cinemark_cinemark_bistro_charlotte",
+    "chain": "Cinemark",
+    "name": "Cinemark Bistro Charlotte",
+    "address": "9630 Monroe Rd, Charlotte, NC 28270",
+    "lat": 35.1402487,
+    "lng": -80.7435555,
+    "cinemarkId": 1143,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/nc-charlotte/cinemark-bistro-charlotte"
+  },
+  {
+    "id": "cinemark_cinemark_bistro_raleigh",
+    "chain": "Cinemark",
+    "name": "Cinemark Bistro Raleigh",
+    "address": "4840 Grove Barton Rd, Raleigh, NC 27613",
+    "lat": 35.8721214,
+    "lng": -78.7184804,
+    "cinemarkId": 1145,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/nc-raleigh/cinemark-bistro-raleigh"
+  },
+  {
+    "id": "cinemark_universal_cinemark_at_citywalk_and_xd",
+    "chain": "Cinemark",
+    "name": "Universal Cinemark at CityWalk and XD",
+    "address": "6000 Universal Blvd , Orlando, FL 32819",
+    "lat": 28.4735695,
+    "lng": -81.4698973,
+    "cinemarkId": 1017,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-orlando/universal-cinemark-at-citywalk-and-xd"
+  },
+  {
+    "id": "cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx",
+    "chain": "Cinemark",
+    "name": "Cinemark Jacksonville Atlantic North XD and SCREENX",
+    "address": "11567 Atlantic Blvd, Jacksonville, FL 32225",
+    "lat": 30.324297566334394,
+    "lng": -81.49670343084176,
+    "cinemarkId": 1164,
+    "timeZone": "America/New_York",
+    "url": "https://www.cinemark.com/theatres/fl-jacksonville/cinemark-jacksonville-atlantic-north-xd-and-screenx"
+  },
+  {
+    "id": "amc_phipps_plaza_14",
+    "chain": "AMC",
+    "name": "AMC Phipps Plaza 14",
+    "address": "3500 Peachtree Road NE, Atlanta, GA 30326",
+    "lat": 33.8527,
+    "lng": -84.3621,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-phipps-plaza-14",
+    "disabled": "blocked"
+  },
+  {
+    "id": "amc_madison_yards_8",
+    "chain": "AMC",
+    "name": "AMC Madison Yards 8",
+    "address": "975 Memorial Drive, Atlanta, GA 30316",
+    "lat": 33.7465,
+    "lng": -84.355,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-madison-yards-8",
+    "disabled": "blocked"
+  },
+  {
+    "id": "amc_sugarloaf_mills_18",
+    "chain": "AMC",
+    "name": "AMC Sugarloaf Mills 18",
+    "address": "5900 Sugarloaf Parkway, Suite 415, Lawrenceville, GA 30043",
+    "lat": 33.9808,
+    "lng": -84.0806,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-sugarloaf-mills-18",
+    "disabled": "blocked"
+  },
+  {
+    "id": "amc_parkway_pointe_15",
+    "chain": "AMC",
+    "name": "AMC Parkway Pointe 15",
+    "address": "3101 Cobb Parkway, Suite 201, Atlanta, GA 30339",
+    "lat": 33.8775,
+    "lng": -84.4558,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-parkway-pointe-15",
+    "disabled": "blocked"
+  },
+  {
+    "id": "regal_regal_trussville_0760",
+    "chain": "Regal",
+    "name": "Regal Trussville",
+    "address": "5895 Trussville Crossings Pkwy, Birmingham, AL 35235",
+    "lat": 33.6378,
+    "lng": -86.6313,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-trussville-0760"
+  },
+  {
+    "id": "regal_regal_avenues_4dx_rpx_0241",
+    "chain": "Regal",
+    "name": "Regal Avenues",
+    "address": "9525 Phillips Highway, Jacksonville, FL 32256",
+    "lat": 30.1927,
+    "lng": -81.5647,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-avenues-4dx-rpx-0241"
+  },
+  {
+    "id": "regal_regal_belltower_0432",
+    "chain": "Regal",
+    "name": "Regal Belltower",
+    "address": "13499 Belltower Drive, Ft Myers, FL 33907",
+    "lat": 26.5472,
+    "lng": -81.8678,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-belltower-0432"
+  },
+  {
+    "id": "regal_regal_ua_falls_1149",
+    "chain": "Regal",
+    "name": "Regal Bistro at The Falls",
+    "address": "9000 S.W. 136Th Street, Miami, FL 33176",
+    "lat": 25.6431,
+    "lng": -80.3393,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-ua-falls-1149"
+  },
+  {
+    "id": "regal_regal_broward_rpx_1762",
+    "chain": "Regal",
+    "name": "Regal Broward",
+    "address": "8000 West Broward Blvd. #1840, Plantation, FL 33324",
+    "lat": 26.1162,
+    "lng": -80.2539,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-broward-rpx-1762"
+  },
+  {
+    "id": "regal_regal_butler_town_center_0219",
+    "chain": "Regal",
+    "name": "Regal Butler Town Center",
+    "address": "3101 SW 35th Blvd Butler Plaza, Gainesville, FL 32608",
+    "lat": 29.6241,
+    "lng": -82.3736,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-butler-town-center-0219"
+  },
+  {
+    "id": "regal_regal_celebration_pointe_rpx_1416",
+    "chain": "Regal",
+    "name": "Regal Celebration Pointe",
+    "address": "4901 Steve Spurrier Way, Gainesville, FL 32608",
+    "lat": 29.62404,
+    "lng": -82.39564,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-celebration-pointe-rpx-1416"
+  },
+  {
+    "id": "regal_regal_citrus_cinemas_0206",
+    "chain": "Regal",
+    "name": "Regal Citrus Cinemas",
+    "address": "2635 E. Gulf to Lake Highway, Inverness, FL 34453",
+    "lat": 28.8553,
+    "lng": -82.3978,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-citrus-cinemas-0206"
+  },
+  {
+    "id": "regal_regal_dania_pointe_1474",
+    "chain": "Regal",
+    "name": "Regal Dania Pointe",
+    "address": "128 Sunset Drive, Dania Beach, FL 33004",
+    "lat": 26.0536,
+    "lng": -80.16119,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-dania-pointe-1474"
+  },
+  {
+    "id": "regal_regal_eagle_ridge_mall_0466",
+    "chain": "Regal",
+    "name": "Regal Eagle Ridge Mall",
+    "address": "955 Eagle Ridge Drive & Hwy 27, Lake Wales, FL 33859",
+    "lat": 27.9537,
+    "lng": -81.6111,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-eagle-ridge-mall-0466"
+  },
+  {
+    "id": "regal_regal_gulf_coast_0684",
+    "chain": "Regal",
+    "name": "Regal Gulf Coast",
+    "address": "10028 Gulf Center Drive, Fort Myers, FL 33913",
+    "lat": 26.4852,
+    "lng": -81.788,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-gulf-coast-0684"
+  },
+  {
+    "id": "regal_regal_hollywood_ocala_0483",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Ocala",
+    "address": "2801 SW 27th Avenue, Ocala, FL 34474",
+    "lat": 29.1597,
+    "lng": -82.1689,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-ocala-0483"
+  },
+  {
+    "id": "regal_regal_hollywood_port_richey_0418",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Port Richey",
+    "address": "6701 Cinema Drive (34668), Port Richey, FL 34668",
+    "lat": 28.3062,
+    "lng": -82.7052,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-port-richey-0418"
+  },
+  {
+    "id": "regal_regal_hollywood_sarasota_0467",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Sarasota",
+    "address": "1993 Main Street, Sarasota, FL 34236",
+    "lat": 27.3373,
+    "lng": -82.5316,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-sarasota-0467"
+  },
+  {
+    "id": "regal_regal_kendall_village_0996",
+    "chain": "Regal",
+    "name": "Regal Kendall Village",
+    "address": "8595 S.W. 124 Avenue, Miami, FL 33183",
+    "lat": 25.6873,
+    "lng": -80.3947,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-kendall-village-0996"
+  },
+  {
+    "id": "regal_regal_key_west_0412",
+    "chain": "Regal",
+    "name": "Regal Key West",
+    "address": "3338 N. Roosevelt Blvd., Key West, FL 33040",
+    "lat": 24.56998,
+    "lng": -81.76304,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-key-west-0412"
+  },
+  {
+    "id": "regal_regal_largo_mall_0446",
+    "chain": "Regal",
+    "name": "Regal Largo Mall",
+    "address": "10500 Ulmerton Road East, #500, Largo, FL 33771",
+    "lat": 27.8946,
+    "lng": -82.7845,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-largo-mall-0446"
+  },
+  {
+    "id": "regal_regal_magnolia_place_0339",
+    "chain": "Regal",
+    "name": "Regal Magnolia Place",
+    "address": "9645 Westview Drive, Coral Springs, FL 33076",
+    "lat": 26.2974,
+    "lng": -80.2549,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-magnolia-place-0339"
+  },
+  {
+    "id": "regal_regal_naples_0465",
+    "chain": "Regal",
+    "name": "Regal Naples",
+    "address": "6006 Hollywood Drive, Naples, FL 34109",
+    "lat": 26.2201,
+    "lng": -81.7713,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-naples-0465"
+  },
+  {
+    "id": "regal_regal_oakmont_0444",
+    "chain": "Regal",
+    "name": "Regal Oakmont",
+    "address": "4801 Cortez Road W, Bradenton, FL 34210",
+    "lat": 27.4622,
+    "lng": -82.6149,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-oakmont-0444"
+  },
+  {
+    "id": "regal_regal_oviedo_mall_0380",
+    "chain": "Regal",
+    "name": "Regal Oviedo Mall",
+    "address": "1500 Oviedo Marketplace Blvd, Oviedo, FL 32765",
+    "lat": 28.6551,
+    "lng": -81.2345,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-oviedo-mall-0380"
+  },
+  {
+    "id": "regal_regal_park_place_rpx_1914",
+    "chain": "Regal",
+    "name": "Regal Park Place",
+    "address": "7200 US Highway 19 North, Pinellas Park, FL 33781",
+    "lat": 27.837,
+    "lng": -82.682,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-park-place-rpx-1914"
+  },
+  {
+    "id": "regal_regal_pavilion_rpx_1613",
+    "chain": "Regal",
+    "name": "Regal Pavilion",
+    "address": "5547 S Williamson Blvd, Port Orange, FL 32128",
+    "lat": 29.1099,
+    "lng": -81.0337,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-pavilion-rpx-1613"
+  },
+  {
+    "id": "regal_regal_pointe_orlando_1938",
+    "chain": "Regal",
+    "name": "Regal Pointe Orlando",
+    "address": "9101 International Dr, St 2100, Orlando, FL 32819",
+    "lat": 28.4313,
+    "lng": -81.4717,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-pointe-orlando-1938"
+  },
+  {
+    "id": "regal_regal_regency_panama_city_1859",
+    "chain": "Regal",
+    "name": "Regal Regency Panama City",
+    "address": "1515 W. 23rd St., Panama City, FL 32406",
+    "lat": 30.1894,
+    "lng": -85.6848,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-regency-panama-city-1859"
+  },
+  {
+    "id": "regal_regal_royal_palm_beach_rpx_0351",
+    "chain": "Regal",
+    "name": "Regal Royal Palm Beach",
+    "address": "1003 State Road 7, Royal Palm Beach, FL 33411",
+    "lat": 26.6943,
+    "lng": -80.2019,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-royal-palm-beach-rpx-0351"
+  },
+  {
+    "id": "regal_regal_royal_park_1860",
+    "chain": "Regal",
+    "name": "Regal Royal Park",
+    "address": "3702 W. Newberry Road, Gainesville, FL 32607",
+    "lat": 29.6539,
+    "lng": -82.3801,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-royal-park-1860"
+  },
+  {
+    "id": "regal_regal_santa_rosa_1195",
+    "chain": "Regal",
+    "name": "Regal Santa Rosa",
+    "address": "300 Mary Esther Blvd., Mary Esther, FL 32569",
+    "lat": 30.4145,
+    "lng": -86.6541,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-santa-rosa-1195"
+  },
+  {
+    "id": "regal_regal_sawgrass_0442",
+    "chain": "Regal",
+    "name": "Regal Sawgrass",
+    "address": "2600  Northwest 136th Avenue, Sunrise, FL 33323",
+    "lat": 26.1569,
+    "lng": -80.3214,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-sawgrass-0442"
+  },
+  {
+    "id": "regal_regal_southland_mall_0683",
+    "chain": "Regal",
+    "name": "Regal Southland Mall",
+    "address": "20505 S Dixie Hwy Suite 1301, Miami, FL 33189",
+    "lat": 25.5772,
+    "lng": -80.3689,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-southland-mall-0683"
+  },
+  {
+    "id": "regal_regal_the_loop_0687",
+    "chain": "Regal",
+    "name": "Regal The Loop",
+    "address": "3232 N. John Young Parkway, Kissimmee, FL 34741",
+    "lat": 28.3438,
+    "lng": -81.4246,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-the-loop-0687"
+  },
+  {
+    "id": "regal_regal_town_center_port_charlotte_0723",
+    "chain": "Regal",
+    "name": "Regal Town Center - Port Charlotte",
+    "address": "1441 Tamiami Trail, Unit 701, Port Charlotte, FL 33948",
+    "lat": 27.011,
+    "lng": -82.142,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-town-center-port-charlotte-0723"
+  },
+  {
+    "id": "regal_regal_treasure_coast_mall_0731",
+    "chain": "Regal",
+    "name": "Regal Treasure Coast Mall",
+    "address": "3290 North West Federal Highwy, Jensen Beach, FL 34957",
+    "lat": 27.2434,
+    "lng": -80.2687,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-treasure-coast-mall-0731"
+  },
+  {
+    "id": "regal_regal_ua_cinema_90_1214",
+    "chain": "Regal",
+    "name": "Regal UA Cinema 90",
+    "address": "2830 Highway 90 West, Lake City, FL 32055",
+    "lat": 30.18,
+    "lng": -82.6805,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-ua-cinema-90-1214"
+  },
+  {
+    "id": "regal_regal_waterford_lakes_0734",
+    "chain": "Regal",
+    "name": "Regal Waterford Lakes",
+    "address": "541 North Alafaya Trail, Orlando, FL 32828",
+    "lat": 28.5558,
+    "lng": -81.2004,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-waterford-lakes-0734"
+  },
+  {
+    "id": "regal_regal_wekiva_riverwalk_1258",
+    "chain": "Regal",
+    "name": "Regal Wekiva Riverwalk",
+    "address": "2141 North Semoran Blvd, Apopka, FL 32703",
+    "lat": 28.6728,
+    "lng": -81.4706,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-wekiva-riverwalk-1258"
+  },
+  {
+    "id": "regal_regal_westfork_0709",
+    "chain": "Regal",
+    "name": "Regal Westfork",
+    "address": "15977 Pines Blvd. on Dykes Roa, Pembroke Pines, FL 33027",
+    "lat": 26.0077,
+    "lng": -80.3605,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-westfork-0709"
+  },
+  {
+    "id": "regal_regal_winter_park_village_0721",
+    "chain": "Regal",
+    "name": "Regal Winter Park Village",
+    "address": "510 North Orlando Ave, Winter Park, FL 32789",
+    "lat": 28.603,
+    "lng": -81.365,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-winter-park-village-0721"
+  },
+  {
+    "id": "regal_regal_arbor_place_0392",
+    "chain": "Regal",
+    "name": "Regal Arbor Place",
+    "address": "6600 Douglas Blvd., Douglasville, GA 30135",
+    "lat": 33.7215,
+    "lng": -84.7748,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-arbor-place-0392"
+  },
+  {
+    "id": "regal_regal_atlantic_station_1346",
+    "chain": "Regal",
+    "name": "Regal Atlantic Station",
+    "address": "261 19th Street NW, Suite 1250, Atlanta, GA 30363",
+    "lat": 33.7938,
+    "lng": -84.396,
+    "disabled": "blocked",
     "url": "https://www.regmovies.com/theatres/regal-atlantic-station-1346"
   },
   {
-    "id": "regal_perimeter_pointe_1309", "chain": "Regal", "name": "Regal Perimeter Pointe",
-    "address": "1155 Mt. Vernon Highway, Atlanta, GA 30338", "lat": 33.9344, "lng": -84.3501, "disabled": "blocked",
-    "url": "https://www.regmovies.com/theatres/regal-perimeter-pointe-1309"
+    "id": "regal_regal_augusta_exchange_0724",
+    "chain": "Regal",
+    "name": "Regal Augusta Exchange",
+    "address": "1144 Agerton Lane, Augusta, GA 30909",
+    "lat": 33.4884,
+    "lng": -82.0781,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-augusta-exchange-0724"
   },
   {
-    "id": "regal_mall_of_georgia_0701", "chain": "Regal", "name": "Regal Mall Of Georgia",
-    "address": "3333 Buford Drive, Suite 3000, Buford, GA 30519", "lat": 34.0665, "lng": -83.9834, "disabled": "blocked",
+    "id": "regal_regal_avalon_1694",
+    "chain": "Regal",
+    "name": "Regal Avalon",
+    "address": "3950 1st Street, Alpharetta, GA 30009",
+    "lat": 34.0718,
+    "lng": -84.2765,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-avalon-1694"
+  },
+  {
+    "id": "regal_regal_carrollton_1420",
+    "chain": "Regal",
+    "name": "Regal Carrollton",
+    "address": "1135 Bankhead Highway, Carrollton, GA 30116",
+    "lat": 33.5933,
+    "lng": -85.038,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-carrollton-1420"
+  },
+  {
+    "id": "regal_regal_cherokee_1423",
+    "chain": "Regal",
+    "name": "Regal Cherokee",
+    "address": "355 Cinema View, Woodstock, GA 30189",
+    "lat": 34.1076,
+    "lng": -84.543,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-cherokee-1423"
+  },
+  {
+    "id": "regal_regal_dawson_1422",
+    "chain": "Regal",
+    "name": "Regal Dawson",
+    "address": "189 North 400 Center Lane, Dawsonville, GA 30534",
+    "lat": 34.3689,
+    "lng": -84.0356,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-dawson-1422"
+  },
+  {
+    "id": "regal_regal_georgian_1891",
+    "chain": "Regal",
+    "name": "Regal Georgian",
+    "address": "232 Newnan Crossing Bypass, Newnan, GA 30265",
+    "lat": 33.392,
+    "lng": -84.761,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-georgian-1891"
+  },
+  {
+    "id": "regal_regal_griffin_1424",
+    "chain": "Regal",
+    "name": "Regal Griffin",
+    "address": "1367 N. Express Way, Griffin, GA 30223",
+    "lat": 33.2694,
+    "lng": -84.2947,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-griffin-1424"
+  },
+  {
+    "id": "regal_regal_hamilton_mill_1535",
+    "chain": "Regal",
+    "name": "Regal Hamilton Mill",
+    "address": "2160 Hamilton Creek Parkway, Dacula, GA 30019",
+    "lat": 34.0707,
+    "lng": -83.9081,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hamilton-mill-1535"
+  },
+  {
+    "id": "regal_regal_hollywood_cinemas_gainesville_1421",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Gainesville",
+    "address": "120 Green Hill Circle NW, Gainesville, GA 30504",
+    "lat": 34.2952,
+    "lng": -83.8568,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-cinemas-gainesville-1421"
+  },
+  {
+    "id": "regal_regal_mall_of_georgia_0701",
+    "chain": "Regal",
+    "name": "Regal Mall Of Georgia",
+    "address": "3333 Buford Drive, Suite 3000, Buford, GA 30519",
+    "lat": 34.0665,
+    "lng": -83.9834,
+    "disabled": "blocked",
     "url": "https://www.regmovies.com/theatres/regal-mall-of-georgia-0701"
   },
   {
-    "id": "regal_hamilton_mill_1535", "chain": "Regal", "name": "Regal Hamilton Mill",
-    "address": "2160 Hamilton Creek Parkway, Dacula, GA 30019", "lat": 34.0707, "lng": -83.9081, "disabled": "blocked",
-    "url": "https://www.regmovies.com/theatres/regal-hamilton-mill-1535"
+    "id": "regal_regal_mcdonough_1519",
+    "chain": "Regal",
+    "name": "Regal McDonough",
+    "address": "115 Foster Drive, McDonough, GA 30253",
+    "lat": 33.4653,
+    "lng": -84.2066,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-mcdonough-1519"
+  },
+  {
+    "id": "regal_regal_medlock_crossing_rpx_0354",
+    "chain": "Regal",
+    "name": "Regal Medlock Crossing",
+    "address": "9700 Medlock Bridge Rd, St 170, Duluth, GA 30097",
+    "lat": 34.018,
+    "lng": -84.1902,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-medlock-crossing-rpx-0354"
+  },
+  {
+    "id": "regal_regal_perimeter_pointe_1309",
+    "chain": "Regal",
+    "name": "Regal Perimeter Pointe",
+    "address": "1155 Mt. Vernon Highway, Atlanta, GA 30338",
+    "lat": 33.9344,
+    "lng": -84.3501,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-perimeter-pointe-1309"
+  },
+  {
+    "id": "regal_regal_biltmore_grande_rpx_1892",
+    "chain": "Regal",
+    "name": "Regal Biltmore Grande",
+    "address": "292 Thetford Street, Asheville, NC 28803",
+    "lat": 35.4838,
+    "lng": -82.5565,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-biltmore-grande-rpx-1892"
+  },
+  {
+    "id": "regal_regal_birkdale_rpx_1842",
+    "chain": "Regal",
+    "name": "Regal Birkdale",
+    "address": "16950 Birkdale Commons Pkwy, Huntersville, NC 28078",
+    "lat": 35.4466,
+    "lng": -80.8776,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-birkdale-rpx-1842"
+  },
+  {
+    "id": "regal_regal_boone_cinema_0217",
+    "chain": "Regal",
+    "name": "Regal Boone",
+    "address": "210 New Market Street Centre, Boone, NC 28607",
+    "lat": 36.2203,
+    "lng": -81.6592,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-boone-cinema-0217"
+  },
+  {
+    "id": "regal_regal_brier_creek_1843",
+    "chain": "Regal",
+    "name": "Regal Brier Creek",
+    "address": "8611 Brier Creek Parkway, Raleigh, NC 27617",
+    "lat": 35.9041,
+    "lng": -78.7837,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-brier-creek-1843"
+  },
+  {
+    "id": "regal_regal_crossroads_cary_1874",
+    "chain": "Regal",
+    "name": "Regal Crossroads - Cary",
+    "address": "501 Caitboo Avenue, Cary, NC 27518",
+    "lat": 35.76,
+    "lng": -78.7355,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-crossroads-cary-1874"
+  },
+  {
+    "id": "regal_regal_franklin_square_1845",
+    "chain": "Regal",
+    "name": "Regal Franklin Square",
+    "address": "3778 East Franklin Blvd, Gastonia, NC 28054",
+    "lat": 35.2601,
+    "lng": -81.1103,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-franklin-square-1845"
+  },
+  {
+    "id": "regal_regal_greensboro_grande_rpx_1875",
+    "chain": "Regal",
+    "name": "Regal Greensboro Grande",
+    "address": "3205 Northline Avenue, Greensboro, NC 27408",
+    "lat": 36.0884,
+    "lng": -79.8371,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-greensboro-grande-rpx-1875"
+  },
+  {
+    "id": "regal_regal_mayfaire_1873",
+    "chain": "Regal",
+    "name": "Regal Mayfaire",
+    "address": "900 Town Center Drive, Wilmington, NC 28405",
+    "lat": 34.228,
+    "lng": -77.83,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-mayfaire-1873"
+  },
+  {
+    "id": "regal_regal_north_hills_1846",
+    "chain": "Regal",
+    "name": "Regal North Hills",
+    "address": "4150 Main at North Hills St, Raleigh, NC 27609",
+    "lat": 35.834,
+    "lng": -78.638,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-north-hills-1846"
+  },
+  {
+    "id": "regal_regal_palladium_1870",
+    "chain": "Regal",
+    "name": "Regal Palladium",
+    "address": "5830 Samet Drive, High Point, NC 27265",
+    "lat": 36.03,
+    "lng": -79.96,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-palladium-1870"
+  },
+  {
+    "id": "regal_regal_starlight_charlotte_1848",
+    "chain": "Regal",
+    "name": "Regal Starlight - Charlotte",
+    "address": "11240 US Hwy 29, Charlotte, NC 28262",
+    "lat": 35.3338,
+    "lng": -80.7176,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-starlight-charlotte-1848"
+  },
+  {
+    "id": "regal_regal_stonecrest_piper_glen_0384",
+    "chain": "Regal",
+    "name": "Regal Stonecrest at Piper Glen",
+    "address": "7824 Rea Road, Charlotte, NC 28277",
+    "lat": 35.0604,
+    "lng": -80.8135,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-stonecrest-piper-glen-0384"
+  },
+  {
+    "id": "regal_regal_white_oak_1876",
+    "chain": "Regal",
+    "name": "Regal White Oak",
+    "address": "1205 Timber Drive East, Garner, NC 27529",
+    "lat": 35.6891,
+    "lng": -78.5757,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-white-oak-1876"
+  },
+  {
+    "id": "regal_regal_aiken_mall_0252",
+    "chain": "Regal",
+    "name": "Regal Aiken Mall",
+    "address": "300 East Gate Drive, Aiken, SC 29802",
+    "lat": 33.5042,
+    "lng": -81.7173,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-aiken-mall-0252"
+  },
+  {
+    "id": "regal_regal_azalea_square_rpx_1850",
+    "chain": "Regal",
+    "name": "Regal Azalea Square",
+    "address": "215 Azalea Square Blvd, Summerville, SC 29483",
+    "lat": 33.0374,
+    "lng": -80.1608,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-azalea-square-rpx-1850"
+  },
+  {
+    "id": "regal_regal_cherrydale_1885",
+    "chain": "Regal",
+    "name": "Regal Cherrydale",
+    "address": "3221 N. Pleasantburg Drive, Greenville, SC 29609",
+    "lat": 34.8899,
+    "lng": -82.4007,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-cherrydale-1885"
+  },
+  {
+    "id": "regal_regal_columbiana_grande_1887",
+    "chain": "Regal",
+    "name": "Regal Columbiana Grande",
+    "address": "1250 Bower Parkway, Columbia, SC 29212",
+    "lat": 34.0709,
+    "lng": -81.1507,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-columbiana-grande-1887"
+  },
+  {
+    "id": "regal_regal_hollywood_greenville_0488",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Greenville",
+    "address": "1029 Woodruff Road, Greenville, SC 29607",
+    "lat": 34.8336,
+    "lng": -82.3049,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-greenville-0488"
+  },
+  {
+    "id": "regal_regal_manchester_rock_hill_1886",
+    "chain": "Regal",
+    "name": "Regal Manchester - Rock Hill",
+    "address": "1935 Cinema Drive, Rock Hill, SC 29730",
+    "lat": 34.945,
+    "lng": -80.981,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-manchester-rock-hill-1886"
+  },
+  {
+    "id": "regal_regal_northlake_village_1889",
+    "chain": "Regal",
+    "name": "Regal Northlake Village",
+    "address": "929 North Lake Drive, Lexington, SC 29072",
+    "lat": 33.9933,
+    "lng": -81.2313,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-northlake-village-1889"
+  },
+  {
+    "id": "regal_regal_palmetto_grande_1884",
+    "chain": "Regal",
+    "name": "Regal Palmetto Grande",
+    "address": "1319 Theatre Drive, Mount Pleasant, SC 29464",
+    "lat": 32.8245,
+    "lng": -79.8388,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-palmetto-grande-1884"
+  },
+  {
+    "id": "regal_regal_sandhill_1855",
+    "chain": "Regal",
+    "name": "Regal Sandhill",
+    "address": "450 Town Center Place, Columbia, SC 29229",
+    "lat": 34.1118,
+    "lng": -80.8577,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-sandhill-1855"
+  },
+  {
+    "id": "regal_regal_simpsonville_1517",
+    "chain": "Regal",
+    "name": "Regal Simpsonville",
+    "address": "780 South Street, Simpsonville, SC 29681",
+    "lat": 34.7213,
+    "lng": -82.2551,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-simpsonville-1517"
+  },
+  {
+    "id": "regal_regal_spartan_1888",
+    "chain": "Regal",
+    "name": "Regal Spartan",
+    "address": "855 Spartan Boulevard, Spartanburg, SC 29301",
+    "lat": 34.9545,
+    "lng": -82,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-spartan-1888"
+  },
+  {
+    "id": "regal_regal_starlight_anderson_1853",
+    "chain": "Regal",
+    "name": "Regal Starlight - Anderson",
+    "address": "141 Interstate Boulevard, Anderson, SC 29621",
+    "lat": 34.5757,
+    "lng": -82.7083,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-starlight-anderson-1853"
+  },
+  {
+    "id": "regal_regal_swamp_fox_1854",
+    "chain": "Regal",
+    "name": "Regal Swamp Fox",
+    "address": "3400 Radio Road, Florence, SC 29501",
+    "lat": 34.1923,
+    "lng": -79.8317,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-swamp-fox-1854"
+  },
+  {
+    "id": "regal_regal_cinebarre_west_town_mall_1462",
+    "chain": "Regal",
+    "name": "Regal Cinebarre West Town Mall",
+    "address": "7600 Kingston Pike, Suite 1520, Knoxville, TN 37919",
+    "lat": 35.9236,
+    "lng": -84.0336,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-cinebarre-west-town-mall-1462"
+  },
+  {
+    "id": "regal_regal_clarksville_1534",
+    "chain": "Regal",
+    "name": "Regal Clarksville",
+    "address": "1810 Tiny Town Road, Clarksville, TN 37042",
+    "lat": 36.6276,
+    "lng": -87.3259,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-clarksville-1534"
+  },
+  {
+    "id": "regal_regal_downtown_west_cinema_0103",
+    "chain": "Regal",
+    "name": "Regal Downtown West",
+    "address": "1640 Downtown West Blvd., Knoxville, TN 37919",
+    "lat": 35.922,
+    "lng": -84.0509,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-downtown-west-cinema-0103"
+  },
+  {
+    "id": "regal_regal_green_hills_0513",
+    "chain": "Regal",
+    "name": "Regal Green Hills",
+    "address": "3815 Greenhills Village Drive, Nashville, TN 37215",
+    "lat": 36.1079,
+    "lng": -86.8165,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-green-hills-0513"
+  },
+  {
+    "id": "regal_regal_hamilton_place_0117",
+    "chain": "Regal",
+    "name": "Regal Hamilton Place",
+    "address": "2000 Hamilton Place Boulevard, Chattanooga, TN 37421",
+    "lat": 35.0376,
+    "lng": -85.1563,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hamilton-place-0117"
+  },
+  {
+    "id": "regal_regal_hollywood_rpx_nashville_0489",
+    "chain": "Regal",
+    "name": "Regal Hollywood - Nashville",
+    "address": "719 Thompson Ln, Nashville, TN 37204",
+    "lat": 36.1122,
+    "lng": -86.7666,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hollywood-rpx-nashville-0489"
+  },
+  {
+    "id": "regal_regal_opry_mills_0615",
+    "chain": "Regal",
+    "name": "Regal Opry Mills",
+    "address": "570 Opry Mills Drive, Nashville, TN 37214",
+    "lat": 36.2008,
+    "lng": -86.6905,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-opry-mills-0615"
+  },
+  {
+    "id": "regal_regal_pinnacle_0682",
+    "chain": "Regal",
+    "name": "Regal Pinnacle",
+    "address": "11240 Parkside Drive, Knoxville, TN 37922",
+    "lat": 35.90011,
+    "lng": -84.15576,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-pinnacle-0682"
+  },
+  {
+    "id": "regal_regal_providence_1890",
+    "chain": "Regal",
+    "name": "Regal Providence",
+    "address": "401 S. Mt Juliet Rd, Suite 490, Mt Juliet, TN 37122",
+    "lat": 36.1652,
+    "lng": -86.5075,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-providence-1890"
+  },
+  {
+    "id": "regal_regal_riviera_0690",
+    "chain": "Regal",
+    "name": "Regal Riviera",
+    "address": "510 South Gay Street, Knoxville, TN 37902",
+    "lat": 35.9658,
+    "lng": -83.9185,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-riviera-0690"
+  },
+  {
+    "id": "regal_regal_streets_of_indian_lake_1926",
+    "chain": "Regal",
+    "name": "Regal Streets of Indian Lake",
+    "address": "300 Indian Lake Blvd, Blding T, Hendersonville, TN 37075",
+    "lat": 36.3297,
+    "lng": -86.5905,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-streets-of-indian-lake-1926"
+  },
+  {
+    "id": "regal_regal_tullahoma_0120",
+    "chain": "Regal",
+    "name": "Regal Tullahoma",
+    "address": "2221 N. Jackson Street, Tullahoma, TN 37388",
+    "lat": 35.3915,
+    "lng": -86.2455,
+    "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-tullahoma-0120"
   }
 ]

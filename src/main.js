@@ -4,15 +4,18 @@ import { lookupZip, getBrowserLocation } from './geo.js';
 import { haversineMiles } from './core/distance.js';
 import { rankShowings } from './core/scoring.js';
 import { CONFIG, demandKeyForHype } from './core/demand.js';
-import { localDateString, dayNumber, parseLocal } from './core/time.js';
+import { localDateString, dayNumber, parseLocal, minutesOf, inTimeRange } from './core/time.js';
 import {
   h, renderBanner, renderMovieList, renderTheatreSelect, buildCard, buildSavedRow,
-  skeletonCards, statusBlock, downloadIcs,
+  skeletonCards, statusBlock, downloadIcs, uncheckedPanel,
 } from './ui.js';
 import {
   installSpringTokens, initSegmented, setSegmented, initSlider, initSearchExpand, initHold,
   createProgressButton, createGlider, registerMagnetic, handoff, flipReplace, prefersReducedMotion, wait,
 } from './motion.js';
+import {
+  inkWipe, playOdometers, decodeText, checkSvg, createToaster, renderPartyStack, collapseOut, enableSavedList,
+} from './fx.js';
 
 /* ---------- tiny helpers ---------- */
 
@@ -48,6 +51,9 @@ const el = {
   party: $('#party'),
   partyError: $('#party-error'),
   previews: $('#previews'),
+  timeFrom: $('#time-from'),
+  timeTo: $('#time-to'),
+  timeClear: $('#time-clear'),
   balance: $('#balance'),
   find: $('#find'),
   reset: $('#reset'),
@@ -59,7 +65,9 @@ const el = {
   savedCount: $('#saved-count'),
   whereTheatre: $('#where-theatre'),
   whereNearby: $('#where-nearby'),
-  snackbar: $('#snackbar'),
+  toasts: $('#toasts'),
+  srLive: $('#sr-live'),
+  partyStack: $('#party-stack'),
   theme: $('#theme-toggle'),
 };
 
@@ -88,23 +96,8 @@ function setTheme(theme, persist = true) {
   if (persist) { try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch { /* ignore */ } }
 }
 
-let toastTimer = 0;
-function toast(text, { action, onAction } = {}) {
-  const bar = el.snackbar;
-  $('.snackbar__text', bar).textContent = text;
-  const btn = $('.snackbar__action', bar);
-  btn.hidden = !action;
-  btn.textContent = action ?? '';
-  btn.onclick = () => { hideToast(); onAction?.(); };
-  bar.hidden = false;
-  requestAnimationFrame(() => bar.classList.add('is-visible'));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, action ? 6000 : 3500);
-}
-function hideToast() {
-  el.snackbar.classList.remove('is-visible');
-  setTimeout(() => { if (!el.snackbar.classList.contains('is-visible')) el.snackbar.hidden = true; }, 300);
-}
+let toaster = null;
+function toast(text, opts) { return toaster?.(text, opts); }
 
 /* ---------- settings ---------- */
 
@@ -128,6 +121,8 @@ function readForm() {
     balance: Number(el.balance.value),
     formats: [...form.querySelectorAll('input[name="format"]:checked')].map((i) => i.value),
     previews: el.previews.checked,
+    timeFrom: el.timeFrom.value,
+    timeTo: el.timeTo.value,
     coords: state.coords?.source === 'zip' ? state.coords : null, // never persist a GPS fix
   };
 }
@@ -145,6 +140,7 @@ function setMode(mode) {
 }
 
 function applySettings(s) {
+  queueMicrotask(() => { if (typeof syncPartyStack === 'function') syncPartyStack(); });
   setSegmented($('[name="mode"]').closest('[data-seg]'), s.mode);
   setSegmented($('[name="demand"]').closest('[data-seg]'), s.demand);
   setSegmented($('[name="window"]').closest('[data-seg]'), s.windowDays);
@@ -156,6 +152,9 @@ function applySettings(s) {
   sliders.balance.setValue(s.balance);
   el.party.value = s.party;
   el.previews.checked = Boolean(s.previews);
+  el.timeFrom.value = s.timeFrom ?? '';
+  el.timeTo.value = s.timeTo ?? '';
+  syncTimeClear();
   const picked = new Set(s.formats ?? []);
   for (const box of form.querySelectorAll('input[name="format"]')) box.checked = picked.has(box.value);
   state.coords = s.coords ?? null;
@@ -169,7 +168,7 @@ function defaultSettings(movies, theatres) {
     movieId: movie?.id ?? null,
     demand: movie ? demandKeyForHype(movie.hype) : DEFAULTS.demand,
     mode: DEFAULTS.mode,
-    theatreId: theatres[0]?.id ?? null,
+    theatreId: (theatres.find((t) => !t.linkOnly) ?? theatres[0])?.id ?? null,
     zip: '',
     radius: DEFAULTS.radiusMiles,
     party: String(DEFAULTS.partySize),
@@ -178,6 +177,8 @@ function defaultSettings(movies, theatres) {
     balance: Math.round(DEFAULTS.slider * 100),
     formats: [],
     previews: DEFAULTS.previews,
+    timeFrom: '',
+    timeTo: '',
     coords: null,
   };
 }
@@ -231,6 +232,21 @@ async function resolveZip() {
   }
 }
 
+/* ---------- time of day ---------- */
+
+const clockLabel = (hhmm) => { const m = minutesOf(hhmm); const h = Math.floor(m / 60), mi = m % 60; return `${h % 12 || 12}:${String(mi).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+
+function timeRangeLabel(s) {
+  const a = minutesOf(s.timeFrom), b = minutesOf(s.timeTo);
+  if (a == null && b == null) return '';
+  if (a != null && b != null) return `${clockLabel(s.timeFrom)} to ${clockLabel(s.timeTo)}`;
+  return a != null ? `from ${clockLabel(s.timeFrom)}` : `until ${clockLabel(s.timeTo)}`;
+}
+
+function syncTimeClear() {
+  el.timeClear.hidden = !(el.timeFrom.value || el.timeTo.value);
+}
+
 /* ---------- search ---------- */
 
 async function gatherPool(s, movie, onProgress) {
@@ -250,8 +266,10 @@ async function gatherPool(s, movie, onProgress) {
       .filter((c) => c.distance <= s.radius);
     where = `${candidates.length} theatre${candidates.length === 1 ? '' : 's'} within ${s.radius} mi of ${coords.label}`;
   }
-  const visible = candidates.filter((c) => !state.hidden.has(c.theatre.id));
-  const hiddenCount = candidates.length - visible.length;
+  const shownCandidates = candidates.filter((c) => !state.hidden.has(c.theatre.id));
+  const hiddenCount = candidates.length - shownCandidates.length;
+  const unchecked = shownCandidates.filter((c) => c.theatre.linkOnly);
+  const visible = shownCandidates.filter((c) => !c.theatre.linkOnly);
 
   let done = 0;
   const settled = await Promise.all(visible.map((c) =>
@@ -264,6 +282,7 @@ async function gatherPool(s, movie, onProgress) {
   const today = todayStr();
   const rel = dayNumber(movie.releaseDate);
   const items = [];
+  let outsideTime = 0;
   for (const c of settled) {
     if (!c.file) continue;
     for (const showtime of c.file.showtimes) {
@@ -273,11 +292,12 @@ async function gatherPool(s, movie, onProgress) {
       if (d < (s.previews ? -3 : 0) || d > s.windowDays) continue;
       if (local.date < today) continue;
       if (formats.size && !formats.has(showtime.format)) continue;
+      if (!inTimeRange(local, s.timeFrom, s.timeTo)) { outsideTime++; continue; }
       items.push({ showtime, movie, theatre: c.theatre, distance: c.distance });
     }
   }
   return {
-    items, where, hiddenCount, candidates: candidates.length,
+    items, where, hiddenCount, candidates: candidates.length, unchecked, outsideTime,
     failed: settled.filter((c) => !c.file).length,
   };
 }
@@ -297,8 +317,11 @@ function cardContext(s, partySize) {
 }
 
 function setHead({ title, lines = [], extra }) {
+  const heading = h('h2', { class: 'results__title' });
+  const same = el.head.querySelector('.results__title')?.textContent === title;
+  if (same) heading.textContent = title; else decodeText(heading, title);
   el.head.replaceChildren(
-    h('h2', { class: 'results__title' }, title),
+    heading,
     ...lines.map((line) => h('p', { class: 'support' }, line)),
     ...(extra ? [extra] : []),
   );
@@ -314,6 +337,7 @@ function commit(nodes) {
   const loading = el.results.dataset.state === 'loading';
   el.results.dataset.state = 'ready';
   if (loading) handoff(el.results, nodes); else flipReplace(el.results, nodes);
+  requestAnimationFrame(() => playOdometers(el.results));
 }
 
 async function runSearch({ explicit = false, initial = false } = {}) {
@@ -367,7 +391,8 @@ async function runSearch({ explicit = false, initial = false } = {}) {
   const shown = (fallback ? lowerOdds : main).slice(0, RESULT_LIMIT);
   const ctx = cardContext(s, partySize);
 
-  const lines = [`${pool.where} · party of ${partySize} · ${pool.items.length} showing${pool.items.length === 1 ? '' : 's'} checked`];
+  const timeText = timeRangeLabel(s);
+  const lines = [`${pool.where} · party of ${partySize} · ${pool.items.length} showing${pool.items.length === 1 ? '' : 's'} checked${timeText ? ` · ${timeText}` : ''}`];
   if (pool.failed) lines.push(`${pool.failed} theatre${pool.failed === 1 ? '' : 's'} could not be loaded and ${pool.failed === 1 ? 'was' : 'were'} skipped.`);
   const extra = pool.hiddenCount || state.hidden.size
     ? h('p', { class: 'support' },
@@ -376,7 +401,15 @@ async function runSearch({ explicit = false, initial = false } = {}) {
     : null;
 
   const nodes = [];
-  if (pool.candidates === 0) {
+  const onlyUnchecked = pool.unchecked.length > 0 && pool.unchecked.length === pool.candidates - pool.hiddenCount;
+  if (onlyUnchecked && s.mode === 'theatre') {
+    const t = pool.unchecked[0].theatre;
+    nodes.push(statusBlock({
+      iconName: 'location', title: `Can’t check ${t.name}`,
+      body: `${t.chain} doesn’t allow automated access, so there are no showtimes or crowd estimates for this theatre. Its own page has the times.`,
+      action: { label: `Open on ${t.chain}`, href: t.url },
+    }));
+  } else if (pool.candidates === 0) {
     nodes.push(statusBlock({
       iconName: 'location', title: `No theatres within ${s.radius} miles`,
       body: 'Try a wider radius.',
@@ -387,7 +420,10 @@ async function runSearch({ explicit = false, initial = false } = {}) {
       iconName: 'event', title: 'No showings in this window',
       body: pool.candidates && !pool.items.length && pool.hiddenCount === pool.candidates
         ? 'Every theatre here is hidden.'
-        : 'Try more days after release, or clear the format filter.',
+        : pool.outsideTime
+          ? `${pool.outsideTime} showing${pool.outsideTime === 1 ? ' falls' : 's fall'} outside ${timeText || 'your time range'}. Widen it to see them.`
+          : 'Try more days after release, or clear the format filter.',
+      action: pool.outsideTime ? { label: 'Clear time limits', onClick: clearTimes } : null,
     }));
   } else if (shown.length === 0) {
     nodes.push(statusBlock({ iconName: 'event', title: 'Everything has already started', body: 'Showings in this window are all in the past. Try a longer window.' }));
@@ -401,6 +437,9 @@ async function runSearch({ explicit = false, initial = false } = {}) {
     if (!fallback && main.length > RESULT_LIMIT) {
       lines.push(`Showing the top ${RESULT_LIMIT} of ${main.length} that fit.`);
     }
+  }
+  if (pool.unchecked.length && !(onlyUnchecked && s.mode === 'theatre')) {
+    nodes.push(uncheckedPanel(pool.unchecked, { showDistance: s.mode === 'nearby' }));
   }
 
   setHead({ title: `Best showings for ${movie.title}`, lines, extra });
@@ -437,17 +476,61 @@ function updateSavedCount() {
 
 function toggleSaved(itemOrSnap, on) {
   const id = itemOrSnap.id ?? itemOrSnap.showtime.id;
+  if (!on && state.tab === 'saved') { setTimeout(() => removeSavedRow(id), 260); return; } // let the heart drain first
   if (on) state.saved.set(id, itemOrSnap.showtime ? snapshotOf(itemOrSnap) : itemOrSnap);
   else state.saved.delete(id);
   updateSavedCount();
-  if (state.tab === 'saved' && !on) setTimeout(renderSaved, 420); // let the heart drain first
+}
+
+async function removeSavedRow(id) {
+  const snap = state.saved.get(id);
+  if (!snap) return;
+  const index = [...state.saved.keys()].indexOf(id);
+  state.saved.delete(id);
+  updateSavedCount();
+  const row = el.saved.querySelector(`.saved[data-id="${CSS.escape(id)}"]`);
+  if (row) await collapseOut(row);
+  if (!state.saved.size) renderSaved();
+  toast('Removed from saved', {
+    action: 'Undo',
+    onAction: () => {
+      const entries = [...state.saved.entries()];
+      entries.splice(Math.min(index, entries.length), 0, [id, snap]);
+      state.saved = new Map(entries);
+      updateSavedCount();
+      renderSaved();
+    },
+  });
+}
+
+function reorderSaved(ids, { focusId } = {}) {
+  state.saved = new Map(ids.filter((id) => state.saved.has(id)).map((id) => [id, state.saved.get(id)]));
+  updateSavedCount();
+  const rows = new Map([...el.saved.querySelectorAll('.saved')].map((r) => [r.dataset.id, r]));
+  if (focusId) {
+    flipReplace(el.saved, [...el.saved.querySelectorAll('.saved__bar'), ...ids.map((id) => rows.get(id)).filter(Boolean)]);
+    el.saved.querySelector(`.saved[data-id="${CSS.escape(focusId)}"] .saved__grip`)?.focus();
+  } else {
+    for (const id of ids) { const r = rows.get(id); if (r) el.saved.append(r); }
+  }
+}
+
+function sortSavedByTime() {
+  state.saved = new Map([...state.saved.entries()].sort((a, b) => Date.parse(a[1].startsAt) - Date.parse(b[1].startsAt)));
+  updateSavedCount();
+  renderSaved();
 }
 
 function renderSaved() {
-  const rows = [...state.saved.values()].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  const ctx = { todayStr: todayStr(), onSave: toggleSaved };
+  const rows = [...state.saved.values()];
+  const ctx = { todayStr: todayStr(), onSave: toggleSaved, onRemoveRow: removeSavedRow };
   const nodes = rows.length
-    ? rows.map((r) => buildSavedRow(r, ctx))
+    ? [
+      h('div', { class: 'saved__bar' },
+        h('p', { class: 'support' }, 'Drag the grip to reorder. Swipe a row left for actions.'),
+        rows.length > 1 ? h('button', { type: 'button', class: 'link', onclick: sortSavedByTime }, 'Sort by time') : null),
+      ...rows.map((r) => buildSavedRow(r, ctx)),
+    ]
     : [statusBlock({ iconName: 'movie', title: 'Nothing saved yet', body: 'Tap the heart on a showing to keep it here.' })];
   flipReplace(el.saved, nodes);
 }
@@ -455,7 +538,7 @@ function renderSaved() {
 /* ---------- card actions ---------- */
 
 async function copyLink(url) {
-  try { await navigator.clipboard.writeText(url); toast('Seat-map link copied'); } catch { toast('Could not copy the link here'); }
+  try { await navigator.clipboard.writeText(url); toast('Seat-map link copied', { kind: 'success' }); } catch { toast('Could not copy the link here'); }
 }
 
 async function shareItem(item) {
@@ -511,13 +594,37 @@ function resetEverything() {
   applySettings(s);
   renderMovieList(el.movieList, moviesInWindow(), state.movieId, todayStr());
   persist();
-  toast('Settings reset');
+  toast('Settings reset', { kind: 'success' });
   if (state.searched) runSearch({ explicit: false, initial: true });
 }
 
 /* ---------- wiring ---------- */
 
+function clearTimes() {
+  el.timeFrom.value = '';
+  el.timeTo.value = '';
+  syncTimeClear();
+  persist();
+  runSearch({ explicit: true });
+}
+
+function syncPartyStack() {
+  const n = parseInt(el.party.value, 10);
+  renderPartyStack(el.partyStack, n >= 1 && n <= 12 ? n : 0, { scope: el.partyStack.closest('.group') });
+}
+
 function wire() {
+  // 4 + 7 + 10 (part 2). Saved list: drag to reorder, swipe for actions, collapse on delete
+  enableSavedList(el.saved, {
+    onReorder: reorderSaved,
+    onRemove: (id) => removeSavedRow(id),
+    announce: (msg) => { el.srLive.textContent = ''; setTimeout(() => { el.srLive.textContent = msg; }, 30); },
+  });
+  el.timeClear.addEventListener('click', clearTimes);
+  // 5 (part 2). Seat tokens that fan out
+  el.party.addEventListener('input', syncPartyStack);
+  syncPartyStack();
+
   // 4. tap pill glide (segmented controls)
   for (const seg of document.querySelectorAll('[data-seg]')) initSegmented(seg);
 
@@ -540,7 +647,8 @@ function wire() {
 
   // 3. magnetic + 6. progress morph on the primary button
   registerMagnetic(el.find);
-  progress = createProgressButton(el.find);
+  progress = createProgressButton(el.find, { doneIcon: () => checkSvg({ size: 18, circle: false }) });
+  toaster = createToaster(el.toasts);
 
   // 2. hold to confirm
   initHold(el.reset, resetEverything);
@@ -549,7 +657,24 @@ function wire() {
   initSearchExpand($('#movie-search'), (q) => renderMovieList(el.movieList, moviesInWindow(), state.movieId, todayStr(), q));
 
   // theme
-  el.theme.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  let inking = false;
+  el.theme.addEventListener('click', async () => {
+    if (inking) return;
+    inking = true;
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const r = el.theme.getBoundingClientRect();
+    // The ink is painted in the colour the page is about to become; the theme flips once the ink covers it.
+    const colorOf = () => {
+      const prev = root.dataset.theme;
+      root.dataset.theme = next;
+      const c = getComputedStyle(document.body).backgroundColor;
+      root.dataset.theme = prev;
+      return c;
+    };
+    await inkWipe({ x: r.left + r.width / 2, y: r.top + r.height / 2 }, () => setTheme(next), { colorOf });
+    inking = false;
+  });
 
   // form behaviour
   form.addEventListener('submit', (e) => {
@@ -573,6 +698,12 @@ function wire() {
 
   form.addEventListener('input', (e) => {
     const t = e.target;
+    if (t.id === 'time-from' || t.id === 'time-to') {
+      syncTimeClear();
+      persist();
+      if (state.searched) scheduleSearch();
+      return;
+    }
     if (t.type === 'range' || t.id === 'party') {
       if (t.id === 'party' && validateParty() == null) return;
       persist();

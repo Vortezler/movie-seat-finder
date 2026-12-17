@@ -118,6 +118,7 @@
             <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
           </button>
         </div>
+        <div class="party-stack" id="party-stack" aria-hidden="true"></div>
         <p class="support" id="party-help">Side by side in one row. 1 to 12.</p>
         <p class="support support--error" id="party-error" role="alert" hidden></p>
       </section>
@@ -131,6 +132,13 @@
           <label class="seg__opt"><input type="radio" name="window" value="7" checked><span>7 days</span></label>
           <label class="seg__opt"><input type="radio" name="window" value="14"><span>14 days</span></label>
         </div>
+
+        <p class="label" id="l-time">Time of day</p>
+        <div class="time-range" role="group" aria-labelledby="l-time" aria-describedby="time-help">
+          <div class="field field--select"><input type="time" id="time-from" name="timeFrom"><label for="time-from">Earliest</label></div>
+          <div class="field field--select"><input type="time" id="time-to" name="timeTo"><label for="time-to">Latest</label></div>
+        </div>
+        <p class="support" id="time-help">Showings outside this range are hidden. Leave blank for any time. Overnight works too, like 10:00 PM to 2:00 AM. <button type="button" class="link" id="time-clear" hidden>Clear</button></p>
 
         <p class="label" id="l-format">Formats</p>
         <div class="chips" role="group" aria-labelledby="l-format">
@@ -200,10 +208,8 @@
     <p>Crowd levels are predictions based on typical demand patterns. Always verify on the seat map.</p>
   </footer>
 
-  <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden>
-    <span class="snackbar__text"></span>
-    <button type="button" class="snackbar__action"></button>
-  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="sr-live" aria-live="polite"></div>
 
   <noscript><p class="noscript">Seat Finder needs JavaScript to run.</p></noscript>
   <script type="module" src="./src/main.js"></script>

@@ -92,7 +92,10 @@ function updateMagnets() {
   for (const m of magnets) {
     if (!m.el.isConnected) { magnets.delete(m); continue; }
     let tx = 0, ty = 0;
-    if (pointer && !m.el.matches('[aria-busy="true"], :disabled')) {
+    // Only pull while the pointer is over the button itself or over empty space. The moment it is over any other
+    // control or field (even one right next to this button) the pull is released.
+    const overOther = pointer?.control && !m.el.contains(pointer.control);
+    if (pointer && !overOther && !m.el.matches('[aria-busy="true"], :disabled')) {
       const r = m.el.getBoundingClientRect();
       const near = pointer.x > r.left - m.reach && pointer.x < r.right + m.reach
         && pointer.y > r.top - m.reach && pointer.y < r.bottom + m.reach;
@@ -106,14 +109,16 @@ function updateMagnets() {
   }
 }
 
+const CONTROL = 'button, a[href], input, textarea, select, label, summary, [role="button"], [role="tab"], [role="menuitem"], [role="radio"], [role="slider"], [contenteditable]';
+
 function onPointerMove(e) {
-  pointer = { x: e.clientX, y: e.clientY };
+  pointer = { x: e.clientX, y: e.clientY, control: e.target instanceof Element ? e.target.closest(CONTROL) : null };
   if (!magRaf) magRaf = requestAnimationFrame(updateMagnets);
 }
 
 let magnetListening = false;
 /** Pull the element a few px toward the pointer when it is near; the label drifts a little more. */
-export function registerMagnetic(el, { strength = 0.3, reach = 56, max = 9 } = {}) {
+export function registerMagnetic(el, { strength = 0.3, reach = 40, max = 8 } = {}) {
   if (!fineQuery?.matches || prefersReducedMotion()) return;
   const labels = [...el.querySelectorAll('.btn__label')];
   const record = { el, strength, reach, max };
@@ -236,7 +241,7 @@ export function initHold(btn, onConfirm, { ms = 900, labels = {} } = {}) {
 
 /* ---------- 6. button to progress ---------- */
 
-export function createProgressButton(btn) {
+export function createProgressButton(btn, { doneIcon } = {}) {
   const pctEls = [...btn.querySelectorAll('[data-pct]')];
   let shown = 0, target = 0, raf = 0, busy = false, finishing = null;
 
@@ -271,7 +276,8 @@ export function createProgressButton(btn) {
         target = 100;
         finishing = async () => {
           finishing = null;
-          paint('Done ✓');
+          paint('Done');
+          if (doneIcon) for (const el of pctEls) el.prepend(doneIcon());
           await wait(420);
           this.reset();
           resolve();

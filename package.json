@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test",
     "serve": "npx --yes http-server . -p 8080 -c-1",
-    "scrape": "node scripts/scrape/index.mjs"
+    "scrape": "node scripts/scrape/index.mjs",
+    "discover:cinemark": "node scripts/scrape/discover-cinemark.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -84,3 +84,18 @@ export function toIcsLocal(iso) {
   const { y, mo, d, h, mi } = parseLocal(iso);
   return `${y}${pad(mo)}${pad(d)}T${pad(h)}${pad(mi)}00`;
 }
+
+/** "HH:MM" from a time input -> minutes after midnight, or null when blank or malformed. */
+export function minutesOf(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm ?? '');
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+/** Is a showing's theatre-local clock time (from parseLocal) inside [from, to]? Blank ends are open; from > to means overnight. */
+export function inTimeRange(local, from, to) {
+  const a = minutesOf(from), b = minutesOf(to);
+  if (a == null && b == null) return true;
+  const t = local.h * 60 + local.mi;
+  if (a != null && b != null) return a <= b ? t >= a && t <= b : t >= a || t <= b;
+  return a != null ? t >= a : t <= b;
+}

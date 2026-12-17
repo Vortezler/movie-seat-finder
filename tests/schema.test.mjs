@@ -40,3 +40,11 @@ test('rejects bad manifests', () => {
   assert.equal(r.ok, false);
   assert.equal(r.errors.length, 2);
 });
+
+test('link-only theatres need an https url instead of a file', () => {
+  const base = { generatedAt: '2026-12-16T00:00:00Z', movies: [] };
+  const t = { id: 'r', name: 'Regal X', chain: 'Regal', lat: 1, lng: 2, linkOnly: true };
+  assert.equal(validateManifest({ ...base, theatres: [{ ...t, url: 'https://example.com/x' }] }).ok, true);
+  assert.equal(validateManifest({ ...base, theatres: [{ ...t, url: 'http://example.com/x' }] }).ok, false);
+  assert.equal(validateManifest({ ...base, theatres: [t] }).ok, false);
+});

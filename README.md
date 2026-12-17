@@ -49,9 +49,9 @@ $env:ONLY = "cinemark"; $env:DAYS = "2"; npm run scrape
 ### Compliance, honestly
 
 - The scraper reads each site's `robots.txt` and obeys it, throttles with jitter, and **stops the whole chain for that run the moment it meets a bot wall, queue, CAPTCHA or block page. It never retries or works around one.**
-- **Regal** blocks automated clients outright, so it is a stub and not scraped.
-- **AMC** put its robots.txt behind a queue for non-browser clients and answered a local run with a bot wall. If the scheduled run is refused too, AMC stays on estimates.
-- **Cinemark** allows showtime pages (`Crawl-delay: 10`) and exposes first-party JSON, including open-seat counts. Only one Cinemark theatre in the Atlanta area was found. Seat-map pages are disallowed by its robots.txt, so they are linked, never fetched.
+- **Regal** blocks automated clients outright, so it is never scraped. Its Southeast theatres are listed as link-only: they appear under "Not covered" with a link to Regal's own page.
+- **AMC** put its robots.txt behind a queue for non-browser clients and answered both a local and a CI run with a bot wall, so it is link-only too. Remove `"disabled"` from its entries in `theatres.json` to try again.
+- **Cinemark** allows showtime pages (`Crawl-delay: 10`) and exposes first-party JSON, including open-seat counts. Coverage is the 19 Cinemark theatres found in GA, AL, TN, SC, NC and FL (`npm run discover:cinemark` rebuilds that list; `STATES=tx,ok` widens it). Seat-map pages are disallowed by its robots.txt, so they are linked, never fetched.
 - Scraping may still violate a site's terms. This is a personal-use tool; keep the schedule low and don't point it at more theatres than you need.
 
 To add a chain: write `adapters/<chain>.mjs` exporting `chain`, `origin`, `minDelayMs`, `timezone` and `scrapeTheatre(page, theatre, { days, ctx })`, register it in `index.mjs`, and add theatres to `theatres.json`. The orchestrator validates everything against the schema before writing.
@@ -59,9 +59,13 @@ To add a chain: write `adapters/<chain>.mjs` exporting `chain`, `origin`, `minDe
 ## GitHub Actions
 
 - `deploy.yml`: on push to `main` (or manually): runs tests, copies `index.html css src data` into `_site/`, deploys to GitHub Pages.
-- `scrape.yml`: every 3 hours (or manually): scrapes, commits `data/live` as `github-actions[bot]` when it changed, then triggers `deploy.yml` (pushes made with the default token do not trigger it on their own).
+- `scrape.yml`: every 6 hours (or manually; about 30 minutes for 19 theatres at Cinemark's crawl delay): scrapes, commits `data/live` as `github-actions[bot]` when it changed, then triggers `deploy.yml` (pushes made with the default token do not trigger it on their own).
 
 Repo settings: Pages → Source: **GitHub Actions**.
+
+## Filters
+
+Besides movie, party size, location and radius, results can be limited by format, days after release and **time of day** (Earliest / Latest; set Earliest after Latest for overnight, like 10:00 PM to 2:00 AM). Times are the theatre's local clock.
 
 ## Design
 
@@ -82,12 +86,27 @@ The motion is spring based and respects `prefers-reduced-motion`. It follows the
 | 9 | Velocity tilt | "What matters" and radius sliders' value bubble |
 | 10 | Liquid heart | Save a showing |
 
+### Part 2 of the video
+
+| Interaction | Where |
+|-------------|-------|
+| Dark-mode ink wipe | Theme toggle: ink spreads from the button in the new theme's colour and the theme flips underneath |
+| Number odometer | Seats taken %, chance to sit together %, and score roll to their value (and from the old value when they change) |
+| Text decode | The results heading |
+| Drag lift | Saved tab: drag the grip to reorder (or focus it and press Up / Down) |
+| Avatar fan-out | Seat tokens under Party; hover or focus fans them out |
+| Toast stack | Newest toast in front, older ones behind; hover to fan out |
+| Swipe actions | Saved tab: swipe a row left for Seat map / Remove; swipe all the way to remove |
+| Checkmark draw | Success toasts and the Find showings button when done |
+| Delete collapse | Removing a saved row slides it out and closes the gap |
+| Carousel depth | Not used (see DECISIONS.md) |
+
 ## Layout
 
 ```
 index.html  css/styles.css
 src/core/   time, distance, demand, seats, scoring, schema, mock   (pure, tested)
-src/        config, data, geo, motion, ui, main
+src/        config, data, geo, motion, fx, ui, main
 tests/      node:test suites (core + scraper normalisers)
 ```
 

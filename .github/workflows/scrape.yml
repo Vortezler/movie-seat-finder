@@ -2,7 +2,7 @@ name: Refresh showtime data
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +29,9 @@ jobs:
       - name: Scrape
         run: npm run scrape
         continue-on-error: true
+        timeout-minutes: 85
+        env:
+          DAYS: 7
       - name: Commit changes
         id: commit
         run: |

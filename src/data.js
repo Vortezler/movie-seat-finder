@@ -64,6 +64,7 @@ export async function loadData({
         const entry = manifest.theatres.find((t) => t.id === id);
         const promise = limit(async () => {
           if (!entry) throw new Error(`Unknown theatre ${id}`);
+          if (entry.linkOnly) throw new Error(`${entry.name} is link-only`);
           const res = await fetchImpl(`./data/live/${entry.file}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status} for ${entry.file}`);
           const file = await res.json();

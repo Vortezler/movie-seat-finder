@@ -1,0 +1,47 @@
+[
+  {
+    "id": "amc_phipps_plaza_14", "chain": "AMC", "name": "AMC Phipps Plaza 14",
+    "address": "3500 Peachtree Road NE, Atlanta, GA 30326", "lat": 33.8527, "lng": -84.3621,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-phipps-plaza-14"
+  },
+  {
+    "id": "amc_madison_yards_8", "chain": "AMC", "name": "AMC Madison Yards 8",
+    "address": "975 Memorial Drive, Atlanta, GA 30316", "lat": 33.7465, "lng": -84.355,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-madison-yards-8"
+  },
+  {
+    "id": "amc_sugarloaf_mills_18", "chain": "AMC", "name": "AMC Sugarloaf Mills 18",
+    "address": "5900 Sugarloaf Parkway, Suite 415, Lawrenceville, GA 30043", "lat": 33.9808, "lng": -84.0806,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-sugarloaf-mills-18"
+  },
+  {
+    "id": "amc_parkway_pointe_15", "chain": "AMC", "name": "AMC Parkway Pointe 15",
+    "address": "3101 Cobb Parkway, Suite 201, Atlanta, GA 30339", "lat": 33.8775, "lng": -84.4558,
+    "url": "https://www.amctheatres.com/movie-theatres/atlanta/amc-parkway-pointe-15"
+  },
+  {
+    "id": "cinemark_tinseltown_fayetteville_17", "chain": "Cinemark", "name": "Cinemark Tinseltown Fayetteville 17 and XD",
+    "address": "134 Pavilion Parkway, Fayetteville, GA 30214", "lat": 33.480056, "lng": -84.440831, "cinemarkId": 263,
+    "url": "https://www.cinemark.com/theatres/ga-fayetteville/cinemark-tinseltown-fayetteville-17-and-xd"
+  },
+  {
+    "id": "regal_atlantic_station_1346", "chain": "Regal", "name": "Regal Atlantic Station",
+    "address": "261 19th Street NW, Suite 1250, Atlanta, GA 30363", "lat": 33.7938, "lng": -84.396, "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-atlantic-station-1346"
+  },
+  {
+    "id": "regal_perimeter_pointe_1309", "chain": "Regal", "name": "Regal Perimeter Pointe",
+    "address": "1155 Mt. Vernon Highway, Atlanta, GA 30338", "lat": 33.9344, "lng": -84.3501, "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-perimeter-pointe-1309"
+  },
+  {
+    "id": "regal_mall_of_georgia_0701", "chain": "Regal", "name": "Regal Mall Of Georgia",
+    "address": "3333 Buford Drive, Suite 3000, Buford, GA 30519", "lat": 34.0665, "lng": -83.9834, "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-mall-of-georgia-0701"
+  },
+  {
+    "id": "regal_hamilton_mill_1535", "chain": "Regal", "name": "Regal Hamilton Mill",
+    "address": "2160 Hamilton Creek Parkway, Dacula, GA 30019", "lat": 34.0707, "lng": -83.9081, "disabled": "blocked",
+    "url": "https://www.regmovies.com/theatres/regal-hamilton-mill-1535"
+  }
+]

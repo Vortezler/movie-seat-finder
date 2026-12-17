@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seat Finder: the best time to see a new movie</title>
+  <meta name="description" content="Predicts crowds for every showtime and ranks the ones where your whole group can sit together.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23FFB59E'/%3E%3Cpath fill='%235A1B07' d='M17 5l1.5 3h-2.2l-1.5-3h-1.6l1.5 3h-2.2l-1.5-3H9l1.5 3H8.3L6.8 5H6c-.8 0-1.5.7-1.5 1.5v9C4.5 16.3 5.2 17 6 17h12c.8 0 1.5-.7 1.5-1.5V5H17z'/%3E%3C/svg%3E">
+  <script>
+    // Set the theme before first paint so there is no flash.
+    try {
+      var t = localStorage.getItem('msf.theme.v1');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#results-panel">Skip to results</a>
+
+  <header class="app-bar">
+    <div class="app-bar__brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+      </span>
+      <div>
+        <h1 class="app-bar__title">Seat Finder</h1>
+        <p class="app-bar__sub">Best time to see it, with your whole group</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
+      <svg class="icon icon--dark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      <svg class="icon icon--light" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+    </button>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main class="layout">
+    <form id="form" class="panel" novalidate autocomplete="off" aria-label="Search options">
+
+      <section class="group" aria-labelledby="g-movie">
+        <div class="group__head">
+          <h2 class="group__title" id="g-movie">Movie</h2>
+          <div class="search-x" id="movie-search">
+            <button type="button" class="icon-btn search-x__btn" aria-label="Search movies" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+            <input class="search-x__input" type="search" placeholder="Search movies" aria-label="Search movies" tabindex="-1" autocomplete="off">
+            <button type="button" class="icon-btn search-x__close" aria-label="Close search" tabindex="-1">
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="movies" id="movie-list" role="radiogroup" aria-labelledby="g-movie"></div>
+
+        <p class="label" id="l-demand">How big is this movie?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-demand" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label class="seg__opt"><input type="radio" name="demand" value="niche"><span>Niche</span></label>
+          <label class="seg__opt"><input type="radio" name="demand" value="typical" checked><span>Typical</span></label>
+          <label class="seg__opt"><input type="radio" name="demand" value="blockbuster"><span>Blockbuster</span></label>
+        </div>
+        <p class="support">Rooms fill faster for blockbusters. Starts from the movie&rsquo;s own hype when we know it.</p>
+      </section>
+
+      <section class="group" aria-labelledby="g-where">
+        <h2 class="group__title" id="g-where">Where</h2>
+        <div class="seg" role="radiogroup" aria-labelledby="g-where" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label class="seg__opt"><input type="radio" name="mode" value="theatre" checked><span>One theatre</span></label>
+          <label class="seg__opt"><input type="radio" name="mode" value="nearby"><span>Near me</span></label>
+        </div>
+
+        <div class="collapse is-open" id="where-theatre"><div>
+          <div class="field field--select">
+            <select id="theatre" name="theatre" aria-label="Theatre"></select>
+            <label for="theatre">Theatre</label>
+            <svg class="field__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </div>
+        </div></div>
+
+        <div class="collapse" id="where-nearby" inert><div>
+          <div class="row">
+            <div class="field">
+              <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder=" " autocomplete="postal-code" aria-describedby="loc-status">
+              <label for="zip">ZIP code</label>
+            </div>
+            <button type="button" class="btn btn--tonal" id="use-location">
+              <span class="btn__label"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>Use my location</span>
+            </button>
+          </div>
+          <p class="support" id="loc-status" aria-live="polite"></p>
+          <div class="slider" data-slider>
+            <div class="slider__row"><label class="label" for="radius">Search radius</label></div>
+            <div class="slider__body">
+              <output class="slider__bubble" aria-hidden="true"></output>
+              <input type="range" id="radius" name="radius" min="5" max="50" step="5" value="20">
+            </div>
+            <div class="slider__ends"><span>5 mi</span><span>50 mi</span></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section class="group" aria-labelledby="g-party">
+        <h2 class="group__title" id="g-party">Party</h2>
+        <div class="stepper">
+          <button type="button" class="btn btn--tonal btn--icon" id="party-minus" aria-label="One fewer seat">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 13H5v-2h14v2z"/></svg>
+          </button>
+          <div class="field">
+            <input id="party" name="party" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder=" " aria-describedby="party-help party-error">
+            <label for="party">Seats together</label>
+          </div>
+          <button type="button" class="btn btn--tonal btn--icon" id="party-plus" aria-label="One more seat">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+        </div>
+        <p class="support" id="party-help">Side by side in one row. 1 to 12.</p>
+        <p class="support support--error" id="party-error" role="alert" hidden></p>
+      </section>
+
+      <section class="group" aria-labelledby="g-when">
+        <h2 class="group__title" id="g-when">When and what</h2>
+        <p class="label" id="l-window">Days after release to look at</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-window" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label class="seg__opt"><input type="radio" name="window" value="3"><span>3 days</span></label>
+          <label class="seg__opt"><input type="radio" name="window" value="7" checked><span>7 days</span></label>
+          <label class="seg__opt"><input type="radio" name="window" value="14"><span>14 days</span></label>
+        </div>
+
+        <p class="label" id="l-format">Formats</p>
+        <div class="chips" role="group" aria-labelledby="l-format">
+          <label class="chip"><input type="checkbox" name="format" value="Standard"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>Standard</span></label>
+          <label class="chip"><input type="checkbox" name="format" value="IMAX"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>IMAX</span></label>
+          <label class="chip"><input type="checkbox" name="format" value="Dolby"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>Dolby</span></label>
+          <label class="chip"><input type="checkbox" name="format" value="3D"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>3D</span></label>
+          <label class="chip"><input type="checkbox" name="format" value="PLF"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span>PLF</span></label>
+        </div>
+        <p class="support">None picked means every format.</p>
+
+        <label class="switch">
+          <span class="switch__text"><span class="switch__title">Include early-access previews</span><span class="switch__hint">Showings in the days before opening</span></span>
+          <input type="checkbox" role="switch" id="previews" name="previews" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        </label>
+      </section>
+
+      <section class="group" aria-labelledby="g-rank">
+        <h2 class="group__title" id="g-rank">What matters most</h2>
+        <div class="slider" data-slider>
+          <div class="slider__row"><label class="label" for="balance">Soonest or best seats</label></div>
+          <div class="slider__body">
+            <output class="slider__bubble" aria-hidden="true"></output>
+            <input type="range" id="balance" name="balance" min="0" max="100" step="5" value="50">
+          </div>
+          <div class="slider__ends"><span>Soonest</span><span>Best seats</span></div>
+        </div>
+
+        <p class="label" id="l-fit">Minimum chance we fit together</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-fit" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label class="seg__opt"><input type="radio" name="minfit" value="0"><span>Any</span></label>
+          <label class="seg__opt"><input type="radio" name="minfit" value="0.5" checked><span>50%</span></label>
+          <label class="seg__opt"><input type="radio" name="minfit" value="0.75"><span>75%</span></label>
+          <label class="seg__opt"><input type="radio" name="minfit" value="0.9"><span>90%</span></label>
+        </div>
+      </section>
+
+      <div class="panel__actions">
+        <button type="submit" class="btn btn--filled btn--magnetic btn--progress btn--wide" id="find">
+          <span class="btn__label btn__label--idle"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Find showings</span>
+          <span class="btn__label btn__label--busy" aria-hidden="true"><span data-pct>Finding&hellip; 0%</span></span>
+          <span class="btn__fill" aria-hidden="true"><span class="btn__label btn__label--busy"><span data-pct>Finding&hellip; 0%</span></span></span>
+        </button>
+        <button type="button" class="btn btn--outlined hold" id="reset" aria-describedby="reset-hint">
+          <span class="hold__fill" aria-hidden="true"></span>
+          <span class="hold__label">Hold to reset</span>
+        </button>
+        <span class="sr-only" id="reset-hint">Press and hold for about one second to reset every setting.</span>
+      </div>
+    </form>
+
+    <section class="results-col" id="results-panel" aria-label="Results" tabindex="-1">
+      <div class="tabs" role="tablist" aria-label="Showings">
+        <span class="tabs__ind" aria-hidden="true"></span>
+        <button type="button" class="tab" role="tab" id="tab-results" aria-controls="results" aria-selected="true"><span class="tab__label">Showings</span></button>
+        <button type="button" class="tab" role="tab" id="tab-saved" aria-controls="saved" aria-selected="false" tabindex="-1"><span class="tab__label">Saved <span class="count" id="saved-count">0</span></span></button>
+      </div>
+      <div class="results__head" id="results-head" aria-live="polite"></div>
+      <div class="list" id="results" role="tabpanel" aria-labelledby="tab-results"></div>
+      <div class="list" id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Crowd levels are predictions based on typical demand patterns. Always verify on the seat map.</p>
+  </footer>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden>
+    <span class="snackbar__text"></span>
+    <button type="button" class="snackbar__action"></button>
+  </div>
+
+  <noscript><p class="noscript">Seat Finder needs JavaScript to run.</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-17T02:33:02.067Z",
+  "source": "live",
+  "movies": [
+    {
+      "id": "m_zero-a-d-the-birth-of-christ_20261214",
+      "title": "Zero A.D.: The Birth of Christ",
+      "releaseDate": "2026-12-14",
+      "runtimeMin": 115,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_dune-part-three-insider-screenings_20261215",
+      "title": "Dune: Part Three Insider Screenings",
+      "releaseDate": "2026-12-15",
+      "runtimeMin": 150,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_godzilla-minus-zero-minus-color-japanese-with-english-subtitles_20261211",
+      "title": "Godzilla Minus Zero/Minus Color (Japanese with English Subtitles)",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 135,
+      "rating": "R"
+    },
+    {
+      "id": "m_idupu-kayitham-telugu-with-english-subtitles_20261211",
+      "title": "Idupu Kayitham (Telugu with English Subtitles)",
+      "releaseDate": "2026-12-11",
+      "runtimeMin": 160,
+      "rating": "NR"
+    },
+    {
+      "id": "m_avengers-doomsday_20261218",
+      "title": "Avengers: Doomsday",
+      "releaseDate": "2026-12-18",
+      "runtimeMin": 150,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_dune-part-three_20261218",
+      "title": "Dune: Part Three",
+      "releaseDate": "2026-12-18",
+      "runtimeMin": 150,
+      "rating": "PG-13"
+    }
+  ],
+  "theatres": [
+    {
+      "id": "cinemark_tinseltown_fayetteville_17",
+      "chain": "Cinemark",
+      "name": "Cinemark Tinseltown Fayetteville 17 and XD",
+      "address": "134 Pavilion Parkway, Fayetteville, GA 30214",
+      "lat": 33.480056,
+      "lng": -84.440831,
+      "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
+      "fetchedAt": "2026-12-17T02:33:02.026Z",
+      "ok": true
+    }
+  ]
+}

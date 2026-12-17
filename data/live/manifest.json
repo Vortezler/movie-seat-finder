@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:33:02.067Z",
+  "generatedAt": "2026-12-17T02:37:59.306Z",
   "source": "live",
   "movies": [
     {
@@ -43,6 +43,54 @@
       "releaseDate": "2026-12-18",
       "runtimeMin": 150,
       "rating": "PG-13"
+    },
+    {
+      "id": "m_avengers-doomsday-reald-3d-fan-event_20261220",
+      "title": "Avengers: Doomsday RealD 3D Fan Event",
+      "releaseDate": "2026-12-20",
+      "runtimeMin": 150,
+      "rating": "PG-13"
+    },
+    {
+      "id": "m_it-s-a-wonderful-life-80th-anniversary_20261221",
+      "title": "It’s A Wonderful Life 80th Anniversary",
+      "releaseDate": "2026-12-21",
+      "runtimeMin": 135,
+      "rating": "PG"
+    },
+    {
+      "id": "m_the-angry-birds-movie-3_20261223",
+      "title": "The Angry Birds Movie 3",
+      "releaseDate": "2026-12-23",
+      "runtimeMin": 98,
+      "rating": "PG"
+    },
+    {
+      "id": "m_king-hindi-with-english-subtitles_20261224",
+      "title": "King (Hindi with English Subtitles)",
+      "releaseDate": "2026-12-24",
+      "runtimeMin": 197,
+      "rating": "NR"
+    },
+    {
+      "id": "m_jumanji-open-world_20261225",
+      "title": "Jumanji: Open World",
+      "releaseDate": "2026-12-25",
+      "runtimeMin": 126
+    },
+    {
+      "id": "m_werwulf_20261225",
+      "title": "Werwulf",
+      "releaseDate": "2026-12-25",
+      "runtimeMin": 120,
+      "rating": "R"
+    },
+    {
+      "id": "m_mr-irrelevant_20261225",
+      "title": "Mr. Irrelevant",
+      "releaseDate": "2026-12-25",
+      "runtimeMin": 125,
+      "rating": "PG-13"
     }
   ],
   "theatres": [
@@ -54,8 +102,12 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-17T02:33:02.026Z",
+      "fetchedAt": "2026-12-17T02:37:59.278Z",
       "ok": true
     }
-  ]
+  ],
+  "notes": {
+    "AMC": "robots.txt request hit a bot wall at https://queue.amctheatres.com/softblock/?c=amctheatres&e=globalsafetynetweb&t=https%3A%2F%2Fwww.amctheatres.com%2Frobots.txt&enqueuetoken=eyJ0eXAiOiJRVDEiLCJlbmMiOiJBRVMyNTYiLCJpc3MiOjE3OTc0NzQ5NTUzNTgsImV4cCI6MTc5NzQ3NTE5NTM1OCwidGkiOiJjNjdmNGU1YS1iNDQ5LTQxMzgtOTJiMi03YzNmNWQxM2U1ZDIiLCJjIjoiYW1jdGhlYXRyZXMiLCJlIjoiZ2xvYmFsc2FmZXR5bmV0d2ViIiwiaXAiOiIxMzAuMTMxLjIzOS42NiJ9.Kx-ftaWo3xJLINIPupc0HQ.o_rK0pXHDGDPo2chzYYTY91HCVmENDbVhytox2Lov5c&rticr=2",
+    "Regal": "Regal (Cloudflare) blocks automated clients; no adapter is implemented."
+  }
 }

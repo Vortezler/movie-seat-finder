@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:15:25.049Z",
+  "generatedAt": "2026-12-19T11:57:55.249Z",
   "source": "live",
   "movies": [
     {
@@ -15,20 +15,6 @@
       "releaseDate": "2026-12-15",
       "runtimeMin": 150,
       "rating": "PG-13"
-    },
-    {
-      "id": "m_godzilla-minus-zero-minus-color-japanese-with-english-subtitles_20261211",
-      "title": "Godzilla Minus Zero/Minus Color (Japanese with English Subtitles)",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 135,
-      "rating": "R"
-    },
-    {
-      "id": "m_idupu-kayitham-telugu-with-english-subtitles_20261211",
-      "title": "Idupu Kayitham (Telugu with English Subtitles)",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 160,
-      "rating": "NR"
     },
     {
       "id": "m_avengers-doomsday_20261218",
@@ -93,46 +79,11 @@
       "rating": "PG-13"
     },
     {
-      "id": "m_the-holiday-re-release_20261211",
-      "title": "The Holiday Re-Release",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 136,
-      "rating": "PG-13"
-    },
-    {
-      "id": "m_george-michael-the-faith-tour_20261211",
-      "title": "George Michael: The Faith Tour",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 113,
-      "rating": "NR"
-    },
-    {
-      "id": "m_mr-bhaarath-tamil-with-english-subtitles_20261211",
-      "title": "Mr. Bhaarath (Tamil with English Subtitles)",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 135,
-      "rating": "NR"
-    },
-    {
-      "id": "m_american-aavi-tamil-with-english-subtitles_20261211",
-      "title": "American Aavi (Tamil with English Subtitles)",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 154,
-      "rating": "NR"
-    },
-    {
       "id": "m_en-espanol-avengers-doomsday_20261218",
       "title": "[En Espanol] Avengers: Doomsday",
       "releaseDate": "2026-12-18",
       "runtimeMin": 150,
       "rating": "PG-13"
-    },
-    {
-      "id": "m_sindure-jatra-nepalese-with-english-subtitles_20261211",
-      "title": "Sindure Jatra (Nepalese with English Subtitles)",
-      "releaseDate": "2026-12-11",
-      "runtimeMin": 140,
-      "rating": "NR"
     },
     {
       "id": "m_dada-telugu-with-english-subtitles_20261224",
@@ -158,7 +109,7 @@
       "lat": 32.955046,
       "lng": -80.160836,
       "file": "theatres/cinemark_cinemark_summerville.json",
-      "fetchedAt": "2026-12-19T03:45:43.929Z",
+      "fetchedAt": "2026-12-19T11:28:10.102Z",
       "ok": true
     },
     {
@@ -169,7 +120,7 @@
       "lat": 35.652238,
       "lng": -80.458081,
       "file": "theatres/cinemark_cinemark_tinseltown_salisbury.json",
-      "fetchedAt": "2026-12-19T03:47:22.836Z",
+      "fetchedAt": "2026-12-19T11:29:48.688Z",
       "ok": true
     },
     {
@@ -180,7 +131,7 @@
       "lat": 36.012108,
       "lng": -84.255578,
       "file": "theatres/cinemark_cinemark_tinseltown_oak_ridge.json",
-      "fetchedAt": "2026-12-19T03:49:00.901Z",
+      "fetchedAt": "2026-12-19T11:31:27.454Z",
       "ok": true
     },
     {
@@ -191,7 +142,7 @@
       "lat": 30.267735,
       "lng": -81.558812,
       "file": "theatres/cinemark_cinemark_tinseltown_jacksonville_and_xd.json",
-      "fetchedAt": "2026-12-19T03:50:39.747Z",
+      "fetchedAt": "2026-12-19T11:33:06.675Z",
       "ok": true
     },
     {
@@ -202,7 +153,7 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-19T03:52:18.574Z",
+      "fetchedAt": "2026-12-19T11:34:46.860Z",
       "ok": true
     },
     {
@@ -213,7 +164,7 @@
       "lat": 28.47033,
       "lng": -81.450505,
       "file": "theatres/cinemark_cinemark_orlando_and_xd.json",
-      "fetchedAt": "2026-12-19T03:53:56.792Z",
+      "fetchedAt": "2026-12-19T11:36:25.339Z",
       "ok": true
     },
     {
@@ -224,7 +175,7 @@
       "lat": 35.70095,
       "lng": -79.788436,
       "file": "theatres/cinemark_cinemark_asheboro.json",
-      "fetchedAt": "2026-12-19T03:55:35.868Z",
+      "fetchedAt": "2026-12-19T11:38:05.098Z",
       "ok": true
     },
     {
@@ -235,7 +186,7 @@
       "lat": 33.700962,
       "lng": -78.927418,
       "file": "theatres/cinemark_cinemark_myrtle_beach.json",
-      "fetchedAt": "2026-12-19T03:57:14.848Z",
+      "fetchedAt": "2026-12-19T11:39:44.891Z",
       "ok": true
     },
     {
@@ -246,7 +197,7 @@
       "lat": 26.376463,
       "lng": -80.113217,
       "file": "theatres/cinemark_cinemark_bistro_boca_raton_and_xd.json",
-      "fetchedAt": "2026-12-19T03:58:53.243Z",
+      "fetchedAt": "2026-12-19T11:41:24.294Z",
       "ok": true
     },
     {
@@ -257,7 +208,7 @@
       "lat": 26.537513,
       "lng": -80.090815,
       "file": "theatres/cinemark_cinemark_boynton_beach_14_and_xd.json",
-      "fetchedAt": "2026-12-19T04:00:33.446Z",
+      "fetchedAt": "2026-12-19T11:43:02.573Z",
       "ok": true
     },
     {
@@ -268,7 +219,7 @@
       "lat": 26.032251,
       "lng": -80.356064,
       "file": "theatres/cinemark_cinemark_paradise_24_and_xd.json",
-      "fetchedAt": "2026-12-19T04:02:13.179Z",
+      "fetchedAt": "2026-12-19T11:44:41.360Z",
       "ok": true
     },
     {
@@ -279,7 +230,7 @@
       "lat": 32.283496,
       "lng": -80.911034,
       "file": "theatres/cinemark_cinemark_bluffton.json",
-      "fetchedAt": "2026-12-19T04:03:53.014Z",
+      "fetchedAt": "2026-12-19T11:46:19.747Z",
       "ok": true
     },
     {
@@ -290,7 +241,7 @@
       "lat": 28.091024,
       "lng": -81.978279,
       "file": "theatres/cinemark_cinemark_lakeland_square_mall_xd_and_screenx.json",
-      "fetchedAt": "2026-12-19T04:05:31.277Z",
+      "fetchedAt": "2026-12-19T11:47:59.740Z",
       "ok": true
     },
     {
@@ -301,7 +252,7 @@
       "lat": 34.719585,
       "lng": -86.673594,
       "file": "theatres/cinemark_cinemark_bridge_street_and_xd.json",
-      "fetchedAt": "2026-12-19T04:07:09.884Z",
+      "fetchedAt": "2026-12-19T11:49:39.198Z",
       "ok": true
     },
     {
@@ -312,7 +263,7 @@
       "lat": 35.511577,
       "lng": -82.52483,
       "file": "theatres/cinemark_cinemark_bistro_at_the_carolina_asheville.json",
-      "fetchedAt": "2026-12-19T04:08:48.765Z",
+      "fetchedAt": "2026-12-19T11:51:17.904Z",
       "ok": true
     },
     {
@@ -323,7 +274,7 @@
       "lat": 35.1402487,
       "lng": -80.7435555,
       "file": "theatres/cinemark_cinemark_bistro_charlotte.json",
-      "fetchedAt": "2026-12-19T04:10:27.690Z",
+      "fetchedAt": "2026-12-19T11:52:57.405Z",
       "ok": true
     },
     {
@@ -334,7 +285,7 @@
       "lat": 35.8721214,
       "lng": -78.7184804,
       "file": "theatres/cinemark_cinemark_bistro_raleigh.json",
-      "fetchedAt": "2026-12-19T04:12:06.967Z",
+      "fetchedAt": "2026-12-19T11:54:39.573Z",
       "ok": true
     },
     {
@@ -345,7 +296,7 @@
       "lat": 28.4735695,
       "lng": -81.4698973,
       "file": "theatres/cinemark_universal_cinemark_at_citywalk_and_xd.json",
-      "fetchedAt": "2026-12-19T04:13:46.186Z",
+      "fetchedAt": "2026-12-19T11:56:16.712Z",
       "ok": true
     },
     {
@@ -356,7 +307,7 @@
       "lat": 30.324297566334394,
       "lng": -81.49670343084176,
       "file": "theatres/cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx.json",
-      "fetchedAt": "2026-12-19T04:15:24.993Z",
+      "fetchedAt": "2026-12-19T11:57:55.203Z",
       "ok": true
     },
     {

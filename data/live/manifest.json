@@ -1,14 +1,7 @@
 {
-  "generatedAt": "2026-12-22T00:31:27.994Z",
+  "generatedAt": "2026-12-22T07:02:12.458Z",
   "source": "live",
   "movies": [
-    {
-      "id": "m_zero-a-d-the-birth-of-christ_20261214",
-      "title": "Zero A.D.: The Birth of Christ",
-      "releaseDate": "2026-12-14",
-      "runtimeMin": 115,
-      "rating": "PG-13"
-    },
     {
       "id": "m_dune-part-three-insider-screenings_20261215",
       "title": "Dune: Part Three Insider Screenings",
@@ -98,6 +91,20 @@
       "releaseDate": "2026-12-25",
       "runtimeMin": 105,
       "rating": "R"
+    },
+    {
+      "id": "m_athimanoharam-malayalam-with-english-subtitles_20261224",
+      "title": "AthiManoharam (Malayalam with English Subtitles)",
+      "releaseDate": "2026-12-24",
+      "runtimeMin": 180,
+      "rating": "NR"
+    },
+    {
+      "id": "m_reality-telugu-with-english-subtitles_20261224",
+      "title": "Reality (Telugu with English Subtitles)",
+      "releaseDate": "2026-12-24",
+      "runtimeMin": 165,
+      "rating": "NR"
     }
   ],
   "theatres": [
@@ -109,7 +116,7 @@
       "lat": 32.955046,
       "lng": -80.160836,
       "file": "theatres/cinemark_cinemark_summerville.json",
-      "fetchedAt": "2026-12-22T00:01:45.483Z",
+      "fetchedAt": "2026-12-22T06:32:32.474Z",
       "ok": true
     },
     {
@@ -120,7 +127,7 @@
       "lat": 35.652238,
       "lng": -80.458081,
       "file": "theatres/cinemark_cinemark_tinseltown_salisbury.json",
-      "fetchedAt": "2026-12-22T00:03:24.098Z",
+      "fetchedAt": "2026-12-22T06:34:11.873Z",
       "ok": true
     },
     {
@@ -131,7 +138,7 @@
       "lat": 36.012108,
       "lng": -84.255578,
       "file": "theatres/cinemark_cinemark_tinseltown_oak_ridge.json",
-      "fetchedAt": "2026-12-22T00:05:04.879Z",
+      "fetchedAt": "2026-12-22T06:35:49.373Z",
       "ok": true
     },
     {
@@ -142,7 +149,7 @@
       "lat": 30.267735,
       "lng": -81.558812,
       "file": "theatres/cinemark_cinemark_tinseltown_jacksonville_and_xd.json",
-      "fetchedAt": "2026-12-22T00:06:45.065Z",
+      "fetchedAt": "2026-12-22T06:37:27.931Z",
       "ok": true
     },
     {
@@ -153,7 +160,7 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-22T00:08:25.138Z",
+      "fetchedAt": "2026-12-22T06:39:05.923Z",
       "ok": true
     },
     {
@@ -164,7 +171,7 @@
       "lat": 28.47033,
       "lng": -81.450505,
       "file": "theatres/cinemark_cinemark_orlando_and_xd.json",
-      "fetchedAt": "2026-12-22T00:10:05.010Z",
+      "fetchedAt": "2026-12-22T06:40:44.864Z",
       "ok": true
     },
     {
@@ -175,7 +182,7 @@
       "lat": 35.70095,
       "lng": -79.788436,
       "file": "theatres/cinemark_cinemark_asheboro.json",
-      "fetchedAt": "2026-12-22T00:11:43.160Z",
+      "fetchedAt": "2026-12-22T06:42:24.057Z",
       "ok": true
     },
     {
@@ -186,7 +193,7 @@
       "lat": 33.700962,
       "lng": -78.927418,
       "file": "theatres/cinemark_cinemark_myrtle_beach.json",
-      "fetchedAt": "2026-12-22T00:13:21.915Z",
+      "fetchedAt": "2026-12-22T06:44:03.047Z",
       "ok": true
     },
     {
@@ -197,7 +204,7 @@
       "lat": 26.376463,
       "lng": -80.113217,
       "file": "theatres/cinemark_cinemark_bistro_boca_raton_and_xd.json",
-      "fetchedAt": "2026-12-22T00:15:00.749Z",
+      "fetchedAt": "2026-12-22T06:45:40.338Z",
       "ok": true
     },
     {
@@ -208,7 +215,7 @@
       "lat": 26.537513,
       "lng": -80.090815,
       "file": "theatres/cinemark_cinemark_boynton_beach_14_and_xd.json",
-      "fetchedAt": "2026-12-22T00:16:39.766Z",
+      "fetchedAt": "2026-12-22T06:47:20.819Z",
       "ok": true
     },
     {
@@ -219,7 +226,7 @@
       "lat": 26.032251,
       "lng": -80.356064,
       "file": "theatres/cinemark_cinemark_paradise_24_and_xd.json",
-      "fetchedAt": "2026-12-22T00:18:18.408Z",
+      "fetchedAt": "2026-12-22T06:48:59.435Z",
       "ok": true
     },
     {
@@ -230,7 +237,7 @@
       "lat": 32.283496,
       "lng": -80.911034,
       "file": "theatres/cinemark_cinemark_bluffton.json",
-      "fetchedAt": "2026-12-22T00:19:57.517Z",
+      "fetchedAt": "2026-12-22T06:50:38.819Z",
       "ok": true
     },
     {
@@ -241,7 +248,7 @@
       "lat": 28.091024,
       "lng": -81.978279,
       "file": "theatres/cinemark_cinemark_lakeland_square_mall_xd_and_screenx.json",
-      "fetchedAt": "2026-12-22T00:21:35.645Z",
+      "fetchedAt": "2026-12-22T06:52:17.050Z",
       "ok": true
     },
     {
@@ -252,7 +259,7 @@
       "lat": 34.719585,
       "lng": -86.673594,
       "file": "theatres/cinemark_cinemark_bridge_street_and_xd.json",
-      "fetchedAt": "2026-12-22T00:23:15.087Z",
+      "fetchedAt": "2026-12-22T06:53:56.726Z",
       "ok": true
     },
     {
@@ -263,7 +270,7 @@
       "lat": 35.511577,
       "lng": -82.52483,
       "file": "theatres/cinemark_cinemark_bistro_at_the_carolina_asheville.json",
-      "fetchedAt": "2026-12-22T00:24:52.912Z",
+      "fetchedAt": "2026-12-22T06:55:36.544Z",
       "ok": true
     },
     {
@@ -274,7 +281,7 @@
       "lat": 35.1402487,
       "lng": -80.7435555,
       "file": "theatres/cinemark_cinemark_bistro_charlotte.json",
-      "fetchedAt": "2026-12-22T00:26:31.024Z",
+      "fetchedAt": "2026-12-22T06:57:15.008Z",
       "ok": true
     },
     {
@@ -285,7 +292,7 @@
       "lat": 35.8721214,
       "lng": -78.7184804,
       "file": "theatres/cinemark_cinemark_bistro_raleigh.json",
-      "fetchedAt": "2026-12-22T00:28:10.908Z",
+      "fetchedAt": "2026-12-22T06:58:54.604Z",
       "ok": true
     },
     {
@@ -296,7 +303,7 @@
       "lat": 28.4735695,
       "lng": -81.4698973,
       "file": "theatres/cinemark_universal_cinemark_at_citywalk_and_xd.json",
-      "fetchedAt": "2026-12-22T00:29:48.448Z",
+      "fetchedAt": "2026-12-22T07:00:34.132Z",
       "ok": true
     },
     {
@@ -307,7 +314,7 @@
       "lat": 30.324297566334394,
       "lng": -81.49670343084176,
       "file": "theatres/cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx.json",
-      "fetchedAt": "2026-12-22T00:31:27.947Z",
+      "fetchedAt": "2026-12-22T07:02:12.409Z",
       "ok": true
     },
     {

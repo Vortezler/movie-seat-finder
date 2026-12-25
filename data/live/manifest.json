@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T22:59:13.909Z",
+  "generatedAt": "2026-12-25T04:59:37.477Z",
   "source": "live",
   "movies": [
     {
@@ -128,7 +128,7 @@
       "lat": 32.955046,
       "lng": -80.160836,
       "file": "theatres/cinemark_cinemark_summerville.json",
-      "fetchedAt": "2026-12-24T22:29:31.401Z",
+      "fetchedAt": "2026-12-25T04:29:51.633Z",
       "ok": true
     },
     {
@@ -139,7 +139,7 @@
       "lat": 35.652238,
       "lng": -80.458081,
       "file": "theatres/cinemark_cinemark_tinseltown_salisbury.json",
-      "fetchedAt": "2026-12-24T22:31:09.219Z",
+      "fetchedAt": "2026-12-25T04:31:31.697Z",
       "ok": true
     },
     {
@@ -150,7 +150,7 @@
       "lat": 36.012108,
       "lng": -84.255578,
       "file": "theatres/cinemark_cinemark_tinseltown_oak_ridge.json",
-      "fetchedAt": "2026-12-24T22:32:48.283Z",
+      "fetchedAt": "2026-12-25T04:33:10.219Z",
       "ok": true
     },
     {
@@ -161,7 +161,7 @@
       "lat": 30.267735,
       "lng": -81.558812,
       "file": "theatres/cinemark_cinemark_tinseltown_jacksonville_and_xd.json",
-      "fetchedAt": "2026-12-24T22:34:26.460Z",
+      "fetchedAt": "2026-12-25T04:34:49.343Z",
       "ok": true
     },
     {
@@ -172,7 +172,7 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-24T22:36:06.284Z",
+      "fetchedAt": "2026-12-25T04:36:28.252Z",
       "ok": true
     },
     {
@@ -183,7 +183,7 @@
       "lat": 28.47033,
       "lng": -81.450505,
       "file": "theatres/cinemark_cinemark_orlando_and_xd.json",
-      "fetchedAt": "2026-12-24T22:37:43.455Z",
+      "fetchedAt": "2026-12-25T04:38:07.802Z",
       "ok": true
     },
     {
@@ -194,7 +194,7 @@
       "lat": 35.70095,
       "lng": -79.788436,
       "file": "theatres/cinemark_cinemark_asheboro.json",
-      "fetchedAt": "2026-12-24T22:39:23.589Z",
+      "fetchedAt": "2026-12-25T04:39:46.252Z",
       "ok": true
     },
     {
@@ -205,7 +205,7 @@
       "lat": 33.700962,
       "lng": -78.927418,
       "file": "theatres/cinemark_cinemark_myrtle_beach.json",
-      "fetchedAt": "2026-12-24T22:41:03.770Z",
+      "fetchedAt": "2026-12-25T04:41:25.582Z",
       "ok": true
     },
     {
@@ -216,7 +216,7 @@
       "lat": 26.376463,
       "lng": -80.113217,
       "file": "theatres/cinemark_cinemark_bistro_boca_raton_and_xd.json",
-      "fetchedAt": "2026-12-24T22:42:42.086Z",
+      "fetchedAt": "2026-12-25T04:43:04.495Z",
       "ok": true
     },
     {
@@ -227,7 +227,7 @@
       "lat": 26.537513,
       "lng": -80.090815,
       "file": "theatres/cinemark_cinemark_boynton_beach_14_and_xd.json",
-      "fetchedAt": "2026-12-24T22:44:21.030Z",
+      "fetchedAt": "2026-12-25T04:44:44.334Z",
       "ok": true
     },
     {
@@ -238,7 +238,7 @@
       "lat": 26.032251,
       "lng": -80.356064,
       "file": "theatres/cinemark_cinemark_paradise_24_and_xd.json",
-      "fetchedAt": "2026-12-24T22:46:00.022Z",
+      "fetchedAt": "2026-12-25T04:46:23.570Z",
       "ok": true
     },
     {
@@ -249,7 +249,7 @@
       "lat": 32.283496,
       "lng": -80.911034,
       "file": "theatres/cinemark_cinemark_bluffton.json",
-      "fetchedAt": "2026-12-24T22:47:40.156Z",
+      "fetchedAt": "2026-12-25T04:48:02.741Z",
       "ok": true
     },
     {
@@ -260,7 +260,7 @@
       "lat": 28.091024,
       "lng": -81.978279,
       "file": "theatres/cinemark_cinemark_lakeland_square_mall_xd_and_screenx.json",
-      "fetchedAt": "2026-12-24T22:49:19.752Z",
+      "fetchedAt": "2026-12-25T04:49:40.404Z",
       "ok": true
     },
     {
@@ -271,7 +271,7 @@
       "lat": 34.719585,
       "lng": -86.673594,
       "file": "theatres/cinemark_cinemark_bridge_street_and_xd.json",
-      "fetchedAt": "2026-12-24T22:50:58.507Z",
+      "fetchedAt": "2026-12-25T04:51:17.700Z",
       "ok": true
     },
     {
@@ -282,7 +282,7 @@
       "lat": 35.511577,
       "lng": -82.52483,
       "file": "theatres/cinemark_cinemark_bistro_at_the_carolina_asheville.json",
-      "fetchedAt": "2026-12-24T22:52:37.614Z",
+      "fetchedAt": "2026-12-25T04:52:57.462Z",
       "ok": true
     },
     {
@@ -293,7 +293,7 @@
       "lat": 35.1402487,
       "lng": -80.7435555,
       "file": "theatres/cinemark_cinemark_bistro_charlotte.json",
-      "fetchedAt": "2026-12-24T22:54:16.582Z",
+      "fetchedAt": "2026-12-25T04:54:37.028Z",
       "ok": true
     },
     {
@@ -304,7 +304,7 @@
       "lat": 35.8721214,
       "lng": -78.7184804,
       "file": "theatres/cinemark_cinemark_bistro_raleigh.json",
-      "fetchedAt": "2026-12-24T22:55:54.861Z",
+      "fetchedAt": "2026-12-25T04:56:16.552Z",
       "ok": true
     },
     {
@@ -315,7 +315,7 @@
       "lat": 28.4735695,
       "lng": -81.4698973,
       "file": "theatres/cinemark_universal_cinemark_at_citywalk_and_xd.json",
-      "fetchedAt": "2026-12-24T22:57:34.414Z",
+      "fetchedAt": "2026-12-25T04:57:56.852Z",
       "ok": true
     },
     {
@@ -326,7 +326,7 @@
       "lat": 30.324297566334394,
       "lng": -81.49670343084176,
       "file": "theatres/cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx.json",
-      "fetchedAt": "2026-12-24T22:59:13.848Z",
+      "fetchedAt": "2026-12-25T04:59:37.397Z",
       "ok": true
     },
     {

@@ -1,21 +1,7 @@
 {
-  "generatedAt": "2026-12-26T04:57:45.287Z",
+  "generatedAt": "2026-12-26T12:53:35.401Z",
   "source": "live",
   "movies": [
-    {
-      "id": "m_avengers-doomsday_20261218",
-      "title": "Avengers: Doomsday",
-      "releaseDate": "2026-12-18",
-      "runtimeMin": 150,
-      "rating": "PG-13"
-    },
-    {
-      "id": "m_dune-part-three_20261218",
-      "title": "Dune: Part Three",
-      "releaseDate": "2026-12-18",
-      "runtimeMin": 150,
-      "rating": "PG-13"
-    },
     {
       "id": "m_avengers-doomsday-reald-3d-fan-event_20261220",
       "title": "Avengers: Doomsday RealD 3D Fan Event",
@@ -62,13 +48,6 @@
       "title": "Mr. Irrelevant",
       "releaseDate": "2026-12-25",
       "runtimeMin": 125,
-      "rating": "PG-13"
-    },
-    {
-      "id": "m_en-espanol-avengers-doomsday_20261218",
-      "title": "[En Espanol] Avengers: Doomsday",
-      "releaseDate": "2026-12-18",
-      "runtimeMin": 150,
       "rating": "PG-13"
     },
     {
@@ -135,7 +114,7 @@
       "lat": 32.955046,
       "lng": -80.160836,
       "file": "theatres/cinemark_cinemark_summerville.json",
-      "fetchedAt": "2026-12-26T04:27:55.007Z",
+      "fetchedAt": "2026-12-26T12:23:53.722Z",
       "ok": true
     },
     {
@@ -146,7 +125,7 @@
       "lat": 35.652238,
       "lng": -80.458081,
       "file": "theatres/cinemark_cinemark_tinseltown_salisbury.json",
-      "fetchedAt": "2026-12-26T04:29:34.719Z",
+      "fetchedAt": "2026-12-26T12:25:32.238Z",
       "ok": true
     },
     {
@@ -157,7 +136,7 @@
       "lat": 36.012108,
       "lng": -84.255578,
       "file": "theatres/cinemark_cinemark_tinseltown_oak_ridge.json",
-      "fetchedAt": "2026-12-26T04:31:14.232Z",
+      "fetchedAt": "2026-12-26T12:27:09.841Z",
       "ok": true
     },
     {
@@ -168,7 +147,7 @@
       "lat": 30.267735,
       "lng": -81.558812,
       "file": "theatres/cinemark_cinemark_tinseltown_jacksonville_and_xd.json",
-      "fetchedAt": "2026-12-26T04:32:54.548Z",
+      "fetchedAt": "2026-12-26T12:28:49.036Z",
       "ok": true
     },
     {
@@ -179,7 +158,7 @@
       "lat": 33.480056,
       "lng": -84.440831,
       "file": "theatres/cinemark_tinseltown_fayetteville_17.json",
-      "fetchedAt": "2026-12-26T04:34:33.356Z",
+      "fetchedAt": "2026-12-26T12:30:27.319Z",
       "ok": true
     },
     {
@@ -190,7 +169,7 @@
       "lat": 28.47033,
       "lng": -81.450505,
       "file": "theatres/cinemark_cinemark_orlando_and_xd.json",
-      "fetchedAt": "2026-12-26T04:36:11.467Z",
+      "fetchedAt": "2026-12-26T12:32:06.110Z",
       "ok": true
     },
     {
@@ -201,7 +180,7 @@
       "lat": 35.70095,
       "lng": -79.788436,
       "file": "theatres/cinemark_cinemark_asheboro.json",
-      "fetchedAt": "2026-12-26T04:37:50.710Z",
+      "fetchedAt": "2026-12-26T12:33:46.347Z",
       "ok": true
     },
     {
@@ -212,7 +191,7 @@
       "lat": 33.700962,
       "lng": -78.927418,
       "file": "theatres/cinemark_cinemark_myrtle_beach.json",
-      "fetchedAt": "2026-12-26T04:39:30.198Z",
+      "fetchedAt": "2026-12-26T12:35:24.513Z",
       "ok": true
     },
     {
@@ -223,7 +202,7 @@
       "lat": 26.376463,
       "lng": -80.113217,
       "file": "theatres/cinemark_cinemark_bistro_boca_raton_and_xd.json",
-      "fetchedAt": "2026-12-26T04:41:10.267Z",
+      "fetchedAt": "2026-12-26T12:37:03.255Z",
       "ok": true
     },
     {
@@ -234,7 +213,7 @@
       "lat": 26.537513,
       "lng": -80.090815,
       "file": "theatres/cinemark_cinemark_boynton_beach_14_and_xd.json",
-      "fetchedAt": "2026-12-26T04:42:50.021Z",
+      "fetchedAt": "2026-12-26T12:38:43.402Z",
       "ok": true
     },
     {
@@ -245,7 +224,7 @@
       "lat": 26.032251,
       "lng": -80.356064,
       "file": "theatres/cinemark_cinemark_paradise_24_and_xd.json",
-      "fetchedAt": "2026-12-26T04:44:29.453Z",
+      "fetchedAt": "2026-12-26T12:40:23.369Z",
       "ok": true
     },
     {
@@ -256,7 +235,7 @@
       "lat": 32.283496,
       "lng": -80.911034,
       "file": "theatres/cinemark_cinemark_bluffton.json",
-      "fetchedAt": "2026-12-26T04:46:09.896Z",
+      "fetchedAt": "2026-12-26T12:42:01.710Z",
       "ok": true
     },
     {
@@ -267,7 +246,7 @@
       "lat": 28.091024,
       "lng": -81.978279,
       "file": "theatres/cinemark_cinemark_lakeland_square_mall_xd_and_screenx.json",
-      "fetchedAt": "2026-12-26T04:47:48.598Z",
+      "fetchedAt": "2026-12-26T12:43:41.505Z",
       "ok": true
     },
     {
@@ -278,7 +257,7 @@
       "lat": 34.719585,
       "lng": -86.673594,
       "file": "theatres/cinemark_cinemark_bridge_street_and_xd.json",
-      "fetchedAt": "2026-12-26T04:49:28.432Z",
+      "fetchedAt": "2026-12-26T12:45:21.618Z",
       "ok": true
     },
     {
@@ -289,7 +268,7 @@
       "lat": 35.511577,
       "lng": -82.52483,
       "file": "theatres/cinemark_cinemark_bistro_at_the_carolina_asheville.json",
-      "fetchedAt": "2026-12-26T04:51:06.630Z",
+      "fetchedAt": "2026-12-26T12:47:01.496Z",
       "ok": true
     },
     {
@@ -300,7 +279,7 @@
       "lat": 35.1402487,
       "lng": -80.7435555,
       "file": "theatres/cinemark_cinemark_bistro_charlotte.json",
-      "fetchedAt": "2026-12-26T04:52:45.720Z",
+      "fetchedAt": "2026-12-26T12:48:40.429Z",
       "ok": true
     },
     {
@@ -311,7 +290,7 @@
       "lat": 35.8721214,
       "lng": -78.7184804,
       "file": "theatres/cinemark_cinemark_bistro_raleigh.json",
-      "fetchedAt": "2026-12-26T04:54:25.675Z",
+      "fetchedAt": "2026-12-26T12:50:18.628Z",
       "ok": true
     },
     {
@@ -322,7 +301,7 @@
       "lat": 28.4735695,
       "lng": -81.4698973,
       "file": "theatres/cinemark_universal_cinemark_at_citywalk_and_xd.json",
-      "fetchedAt": "2026-12-26T04:56:05.782Z",
+      "fetchedAt": "2026-12-26T12:51:56.968Z",
       "ok": true
     },
     {
@@ -333,7 +312,7 @@
       "lat": 30.324297566334394,
       "lng": -81.49670343084176,
       "file": "theatres/cinemark_cinemark_jacksonville_atlantic_north_xd_and_screenx.json",
-      "fetchedAt": "2026-12-26T04:57:45.222Z",
+      "fetchedAt": "2026-12-26T12:53:35.347Z",
       "ok": true
     },
     {
